@@ -11,7 +11,7 @@ Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui corr
 | R1 | Quelle est ta question, en une phrase qui appelle une réponse et non un thème ? | La portée : tout se juge contre elle. Un thème se reformule en question avant de collecter, sinon la collecte ne finit pas. |
 | R2 | Qu'est-ce qui réfuterait la réponse que tu attends (ou que tu redoutes) ? | La vérification du protocole. Une question qu'aucune observation ne peut réfuter se reformule avant de collecter. |
 | R3 | Quelles sont les sources primaires (données brutes, textes d'origine, témoins, mesures), et peux-tu y accéder ? | Le plan de collecte et le contenu de `docs/sources/`. Une source inaccessible est remplacée par une source secondaire, marquée comme telle. |
-| R4 | Que sait-on déjà : qui a traité cette question, avec quel résultat ? | Ce qu'on ne refait pas, les termes du domaine (si le domaine est nouveau, ouvre [domaine-inconnu.md](domaine-inconnu.md)), la recherche à lancer. |
+| R4 | Que sait-on déjà : qui a traité cette question, avec quel résultat ? | Ce qu'on ne refait pas, les termes du domaine (sans profil du domaine, voir [domaine-inconnu.md](domaine-inconnu.md)), la recherche à lancer. |
 | R5 | Comment analyseras-tu les résultats, et peux-tu le fixer avant de les voir ? | Le protocole écrit dans `docs/conception/` avant la collecte : il protège des conclusions choisies après coup. |
 | R6 | Que doit pouvoir refaire une autre personne : données, étapes, versions des outils, part de hasard ? | Le guide « reproduire », ce que le carnet date et conserve. |
 | R7 | Quelles limites éthiques et juridiques s'appliquent : personnes interrogées, données personnelles, droits sur les textes et les données, confidentialité ? | Les accords explicites à obtenir avant de collecter, le niveau de modèle des tâches concernées, ce qui ne se publie pas. |
@@ -20,7 +20,7 @@ Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui corr
 
 ## Squelette
 
-Les documents du tableau « Squelette » de [nouveau-projet.md](../parcours/nouveau-projet.md) s'appliquent, sauf `docs/architecture/` et `docs/modules/`, que cette nature ne crée pas. Chacun naît à l'étape de sa colonne « Créé ». En recherche, la preuve d'une tâche est un résultat refait par un second passage, ou une citation relue dans la source. Vocabulaire à employer :
+Hébergement à recommander : un dépôt git, personnel ou local, qui date chaque état des données et de l'analyse. Les documents du tableau « Squelette » de [nouveau-projet.md](../parcours/nouveau-projet.md) s'appliquent, sauf `docs/architecture/` et `docs/modules/`, que cette nature ne crée pas. Chacun naît à l'étape de sa colonne « Créé ». En recherche, la preuve d'une tâche est un résultat refait par un second passage, ou une citation relue dans la source. Vocabulaire à employer :
 
 | Document | En recherche |
 |---|---|
@@ -29,7 +29,7 @@ Les documents du tableau « Squelette » de [nouveau-projet.md](../parcours/nouv
 | `docs/plans/` | Des plans d'expérience (plans d'enquête pour une recherche sur documents) : chaque étape de collecte ou d'analyse porte son résultat attendu, écrit avant le travail. |
 | `docs/historique/journal.md` | Le carnet de laboratoire (carnet de recherche hors expérience) : ce qui a été fait et observé, échecs compris, daté. |
 | `docs/audits/` | Des revues : relecture critique des sources et de la méthode, par un agent neuf ou une personne extérieure. |
-| `docs/guides/` | Comment reproduire, de bout en bout, à partir des données brutes. |
+| `docs/guides/` | Comment reproduire, de bout en bout, à partir des données brutes ; écrit à la dernière tâche de collecte, puis suivi pour le second passage. |
 | `docs/sources/` | Le document central : chaque source, ce qu'elle établit, son niveau (primaire ou secondaire), sa date de consultation. |
 
 Les autres documents (`AGENTS.md`, `CLAUDE.md`, `docs/contexte/`, `roles-et-outils.md`, `docs/decisions/`, `docs/feuille-de-route.md`) s'appliquent tels quels.
