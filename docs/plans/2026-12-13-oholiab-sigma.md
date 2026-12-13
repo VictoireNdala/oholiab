@@ -33,7 +33,7 @@
 
 ---
 
-### Tâche 1 : Squelette, script de vérification et `SKILL.md`
+### Task 1: Squelette, script de vérification et `SKILL.md`
 
 **Fichiers :**
 - Créer : `scripts/verifier.mjs`, `sigma/SKILL.md`, `.gitattributes` (`* text=auto eol=lf`)
@@ -74,7 +74,7 @@
 
 - [ ] **Étape 5 : commit.** Message : « Poser le squelette d'Oholiab sigma, son parcours et le script de vérification ».
 
-### Tâche 2 : Les parcours
+### Task 2: Les parcours
 
 **Fichiers :** `sigma/parcours/nouveau-projet.md`, `sigma/parcours/projet-existant.md`
 
@@ -98,7 +98,7 @@
 
 - [ ] **Étape 4 : commit.**
 
-### Tâche 3 : Les natures
+### Task 3: Les natures
 
 **Fichiers :** `sigma/natures/logiciel.md`, `recherche.md`, `hors-informatique.md`, `domaine-inconnu.md`
 
@@ -123,7 +123,7 @@
 
 - [ ] **Étape 4 : commit.**
 
-### Tâche 4 : Les modèles de documents
+### Task 4: Les modèles de documents
 
 **Fichiers :** `sigma/modeles/`, avec `AGENTS.md`, `CLAUDE.md` (contenu `@AGENTS.md`), `regles-critiques.md`, `roles-et-outils.md`, `decision.md`, `conception.md`, `plan.md`, `feuille-de-route.md`, `journal.md` et `audit.md`.
 
@@ -144,7 +144,7 @@
 
 - [ ] **Étape 3 : commit.**
 
-### Tâche 5 : Outils et principes
+### Task 5: Outils et principes
 
 **Fichiers :** `sigma/outils.md`, `sigma/principes.md`
 
@@ -162,7 +162,7 @@
 
 - [ ] **Étape 4 : commit.**
 
-### Tâche 6 : Mémoire, leçons et partage
+### Task 6: Mémoire, leçons et partage
 
 **Fichiers :** `sigma/apprendre.md`, `sigma/connaissances/lecons.md`, `sigma/connaissances/domaines/.gitkeep`
 
@@ -185,7 +185,7 @@
 
 - [ ] **Étape 4 : commit.**
 
-### Tâche 7 : Le côté mainteneur et le README
+### Task 7: Le côté mainteneur et le README
 
 **Fichiers :** `.github/ISSUE_TEMPLATE/lecon.yml`, `CONTRIBUTING.md`, `docs/maintenir.md`, `README.md`
 
@@ -210,7 +210,7 @@
 
 - [ ] **Étape 5 : commit.**
 
-### Tâche 8 : Les essais
+### Task 8: Les essais
 
 **Fichiers :** `docs/essais/2026-12-<jj>-essais-sigma.md`, plus les corrections des fiches que les essais révèlent.
 
