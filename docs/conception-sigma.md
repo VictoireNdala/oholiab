@@ -47,6 +47,7 @@ Le nom vient d'Oholiab, l'artisan qui construisit le tabernacle avec Betsaleel (
 - Rédigé en français ; l'agent répond dans la langue de l'utilisateur.
 - Les modèles sont désignés par **niveau**, jamais par nom figé.
 - Publié en open source sur le compte GitHub de Victoire ; licence à choisir (voir §7).
+- Le skill, le README et les fichiers de contribution ne nomment jamais le projet dont la méthode est issue *(choix de Victoire, 13 décembre 2026)*.
 
 ## 4. Approches étudiées
 

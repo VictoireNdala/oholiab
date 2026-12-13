@@ -4,7 +4,7 @@
 
 **But :** livrer le skill Oholiab sigma (un `SKILL.md` court et ses fiches) dans le dépôt `VictoireNdala/oholiab`, prêt à installer, avec le côté mainteneur du partage et cinq essais réussis.
 
-**Architecture :** un seul skill à fiches (approche A). `sigma/SKILL.md` déroule les sept étapes et renvoie vers des fiches ouvertes à la demande. Les modèles de documents sont dans `sigma/modeles/`. La mémoire personnelle vit hors du dépôt, dans `~/.oholiab/memoire/`, et la connaissance commune dans `sigma/connaissances/`. Un petit script Node vérifie la structure : liens, longueur, absence de choix propres à Cohanim.
+**Architecture :** un seul skill à fiches (approche A). `sigma/SKILL.md` déroule les sept étapes et renvoie vers des fiches ouvertes à la demande. Les modèles de documents sont dans `sigma/modeles/`. La mémoire personnelle vit hors du dépôt, dans `~/.oholiab/memoire/`, et la connaissance commune dans `sigma/connaissances/`. Un petit script Node vérifie la structure : liens, longueur, absence de mots interdits.
 
 **Outils :** Markdown, YAML (modèle d'issue GitHub), Node.js ≥ 18 pour le script de vérification, sans dépendance.
 
@@ -16,7 +16,7 @@
 - `sigma/SKILL.md` fait **moins de 200 lignes**. Chaque fiche est ouverte seulement quand son cas se présente (§6).
 - Les modèles d'IA sont désignés par **niveau** (« le plus capable », « intermédiaire », « rapide »). Un nom n'apparaît que dans la colonne « exemple au 13 décembre 2026 » de `outils.md` (§3, §5.7).
 - Aucun outil obligatoire : `gh`, CodeGraph et floorplan servent s'ils sont présents et sont proposés sinon. Chaque fiche décrit d'abord la méthode, puis l'outil qui l'accélère (§3, §5.12).
-- Aucun choix technique propre à Cohanim n'apparaît comme une règle : PostgreSQL, RLS, Node, Express, église, `eglise_id`. Cohanim n'est cité que comme origine de la méthode (§1, anti-objectif 1).
+- Aucun choix technique d'un projet d'origine n'apparaît comme une règle (PostgreSQL, RLS, Node, Express, église, `eglise_id`). **Le mot « Cohanim » n'apparaît nulle part** dans `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/maintenir.md` : décision de Victoire, 13 décembre 2026. La méthode se présente seule, sans projet d'origine nommé.
 - Rien ne quitte la machine sans un « oui » pour ce texte précis. Un « oui » vaut pour une seule leçon (§5.11).
 - Oholiab ne modifie ses propres règles que sur l'accord de l'utilisateur (§5.9).
 - Les règles fixes : aucun travail sans plan validé, une preuve avant d'annoncer « fait », et l'accord explicite pour chaque opération irréversible (§5.5).
@@ -54,7 +54,7 @@
   - (a) `sigma/SKILL.md` a moins de 200 lignes ;
   - (b) chaque lien Markdown relatif de `sigma/**/*.md`, `README.md`, `CONTRIBUTING.md` et `docs/maintenir.md` pointe vers un fichier qui existe ;
   - (c) chaque fiche de la liste ci-dessus existe ;
-  - (d) aucun fichier de `sigma/` ne contient, sans tenir compte de la casse, `postgres`, `rls`, `eglise`, `église`, `express`, `cohanim01` ; les mots exacts « Cohanim » et « Opus », « Sonnet », « Haiku » sont admis seulement dans `principes.md` et `outils.md` ;
+  - (d) aucun fichier de `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/maintenir.md` ne contient, sans tenir compte de la casse et en mot entier, `cohanim`, `postgres`, `rls`, `eglise`, `église`, `express` ; les mots « Opus », « Sonnet », « Haiku » sont admis seulement dans `sigma/outils.md` ;
   - (e) `SKILL.md` commence par un frontmatter avec `name: oholiab-sigma` et une `description` d'au plus 1024 caractères ;
   - (f) aucune fiche n'est vide au-delà de son titre (ce contrôle est désactivé par `--squelette`).
 
@@ -155,7 +155,7 @@
   - Les règles de recherche de §4.2 et §5.6, dont : un outil trouvé est proposé, jamais installé sans accord.
 
 - [ ] **Étape 2 : écrire `principes.md`.**
-  - Les sept principes de §5.10, chacun présenté comme « défaut à confirmer », avec l'histoire qui l'a fait naître en une phrase (Cohanim peut être nommé ici).
+  - Les sept principes de §5.10, chacun présenté comme « défaut à confirmer », avec l'histoire qui l'a fait naître en une phrase, sans nommer le projet d'origine.
   - Un dernier paragraphe : ce qu'on ne recopie pas, les choix techniques propres à un projet.
 
 - [ ] **Étape 3 : vérifier.** `node scripts/verifier.mjs --squelette` doit afficher `OK`.
@@ -222,12 +222,12 @@
   3. Une recherche en histoire, **sans `gh` et sans skills tiers**.
   4. L'organisation d'un événement.
   5. Une **petite correction** sur un projet existant.
-  6. La reprise de Cohanim, **en lecture seule** : un audit et une proposition de squelette, sans modifier `c:/Users/Admin/Desktop/cohanim`.
+  6. La reprise de Cohanim, **en lecture seule** : un audit et une proposition de squelette, sans modifier `c:/Users/Admin/Desktop/cohanim`. Dans le compte rendu, cet essai est appelé « reprise d'un logiciel de gestion réel », sans le nommer.
 
   Pour chaque essai, noter :
   - le squelette produit ;
   - les questions de fond posées ;
-  - si un choix propre à Cohanim a été recopié ;
+  - si un choix propre au projet d'origine a été recopié ;
   - si la proportion a été respectée ;
   - les fiches ouvertes.
 
