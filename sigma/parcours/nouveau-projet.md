@@ -1,6 +1,6 @@
 # Parcours : nouveau projet
 
-Cette fiche détaille les étapes 1 à 4 d'un projet qui part de zéro. [SKILL.md](../SKILL.md) porte les règles fixes, la règle de proportion et les étapes 5 à 7 ; elles s'appliquent ici sans être répétées. Un petit projet suit les mêmes étapes avec une conception et un plan d'une page chacun.
+Cette fiche détaille les étapes 1 à 4 d'un projet qui part de zéro. [SKILL.md](../SKILL.md) porte les règles fixes, la règle de proportion et les étapes 5 à 7 ; elles s'appliquent ici sans être répétées. La taille, évaluée à l'étape 1 de SKILL.md, règle la profondeur : un petit projet a une conception et un plan d'une page chacun, des questions de fond réduites à l'étape 1 (alinéa « Petit projet ») et une relecture de la conception au niveau intermédiaire à l'étape 3.
 
 Si quelque chose existe déjà (code, données, documents, travail commencé), ouvre plutôt [projet-existant.md](projet-existant.md).
 
@@ -26,9 +26,11 @@ Pose les questions de fond **une par message**. Avant chacune, dis en une phrase
 
 **Questions de la nature.** Après le tableau, pose celles de la fiche de nature que SKILL.md désigne à l'étape 1, avec la même règle : une par une, effet annoncé.
 
+**Petit projet.** Pose seulement trois questions : la 2 (l'enjeu), la 6 (ce qui ferait échouer) et la 8 (les contraintes). Pose celles de la nature seulement si leur réponse change quelque chose. Les autres lignes du tableau se déduisent de ce que l'utilisateur a déjà dit, ou se notent *inconnu*.
+
 **Le contexte.** Écris `docs/contexte/projet.md` dans le dossier du projet (si aucun dossier n'existe, demande où le créer), dans la langue de l'utilisateur. Il contient : le projet en une phrase ; l'enjeu ; qui s'en sert et qui décide ; le critère de réussite ; la portée et les non-objectifs ; les anti-objectifs ; les contraintes ; ce qui existe déjà ; les inconnus ouverts. Ajoute `docs/contexte/glossaire.md` quand le domaine a des termes que l'utilisateur et toi pourriez entendre différemment.
 
-**Fin de l'étape** : chaque question du tableau et de la fiche de nature a sa réponse ou son *inconnu* dans `docs/contexte/projet.md`, au moins deux anti-objectifs y figurent, et l'utilisateur a relu le fichier en entier et l'a validé.
+**Fin de l'étape** : chaque question posée a sa réponse ou son *inconnu* dans `docs/contexte/projet.md`, au moins deux anti-objectifs y figurent (un seul pour un petit projet), et l'utilisateur a relu le fichier en entier et l'a validé.
 
 ## Étape 2 : Cadrer
 
@@ -62,7 +64,7 @@ Crée les documents ci-dessous. Chacun a un rôle et un seul. Pars du modèle in
 | `CLAUDE.md` | Pendant de `AGENTS.md` pour Claude Code. | [CLAUDE.md](../modeles/CLAUDE.md) | Au cadrage, si l'utilisateur travaille avec Claude Code. |
 | `docs/contexte/` | Le projet et son glossaire. | Aucun. | Fait à l'étape 1. |
 | `docs/conventions/roles-et-outils.md` | Rôles, outils, niveaux de modèle. | [roles-et-outils.md](../modeles/roles-et-outils.md) | Au cadrage. |
-| `docs/conventions/regles-critiques.md` | Règles nées d'erreurs réelles. | [regles-critiques.md](../modeles/regles-critiques.md) | Au cadrage, sans règle : la première viendra d'une erreur réelle. |
+| `docs/conventions/regles-critiques.md` | Règles nées d'erreurs réelles. | [regles-critiques.md](../modeles/regles-critiques.md) | À la première règle, née d'une erreur réelle. |
 | `docs/decisions/` | Un fichier par choix structurant. | [decision.md](../modeles/decision.md) | Au premier choix structurant. |
 | `docs/conception/` | Conceptions validées avant tout travail. | [conception.md](../modeles/conception.md) | À l'étape 3. |
 | `docs/plans/` | Plans tâche par tâche. | [plan.md](../modeles/plan.md) | À l'étape 4. |
@@ -73,13 +75,13 @@ Crée les documents ci-dessous. Chacun a un rôle et un seul. Pars du modèle in
 | `docs/architecture/`, `docs/modules/` | État du système (logiciel). | Aucun. | Quand il y a un système à décrire. |
 | `docs/sources/` | Recherches et sources citées. | Aucun. | À la première recherche. |
 
-Le tableau « zone → document » d'`AGENTS.md` cite chaque document créé et, pour ceux qui naîtront plus tard, le moment où les lire.
-
-Quand le projet vit dans un dépôt git (local compris), initialise-le s'il n'existe pas encore (`git init`), puis commite le squelette en un commit.
+Le tableau « zone → document » d'`AGENTS.md` cite chaque document créé avec un lien et, pour ceux qui naîtront plus tard (dont `regles-critiques.md`), le moment où les lire, en texte sans lien.
 
 ### Outils
 
 Méthode : liste ce dont la session dispose (skills, connecteurs, commandes comme `gh`), puis note, pour chaque besoin (explorer, décider, concevoir, construire, tester, relire, publier), l'outil qui le couvre ou « à la main ». Écris le résultat dans `docs/conventions/roles-et-outils.md`. [outils.md](../outils.md) détaille l'inventaire et les niveaux de modèle. Un outil absent mais utile est proposé avec son bénéfice, jamais installé sans accord.
+
+Quand le projet vit dans un dépôt git (local compris), initialise-le s'il n'existe pas encore (`git init`), puis commite le squelette en un commit, une fois `roles-et-outils.md` rempli.
 
 **Fin de l'étape** : le dossier ou le dépôt existe ; `AGENTS.md` mène à chaque document créé ; aucun emplacement `{…}` du modèle ne reste dans les documents créés ; dans un dépôt, le squelette est commité et `git status` est propre ; l'utilisateur a validé l'hébergement, le squelette et la répartition des outils.
 
@@ -88,14 +90,14 @@ Méthode : liste ce dont la session dispose (skills, connecteurs, commandes comm
 1. **Pose la question de conception** en une phrase, tirée du contexte : « Comment faire X sous les contraintes Y sans provoquer l'anti-objectif Z ? »
 2. **Propose deux ou trois approches** dans un tableau : principe, pour, contre, coût, risque pour un anti-objectif. Chacune doit pouvoir être choisie raisonnablement. Recommande-en une et dis pourquoi. L'utilisateur choisit ; note son choix et ses raisons.
 3. **Écris la conception** dans `docs/conception/`, en un fichier daté, d'après [conception.md](../modeles/conception.md). Garde les approches écartées avec la raison de l'écart. Un choix qui engage la suite et coûterait cher à défaire (pile, hébergeur, format des données, partage des droits) devient aussi un fichier de [decision.md](../modeles/decision.md) dans `docs/decisions/`.
-4. **Fais-la relire par un agent neuf**, au niveau de modèle le plus capable, puisque la conception décide de tout ce qui suit. Donne-lui les chemins de `docs/contexte/` et de la conception, jamais la conversation : c'est ce qui rend sa lecture neuve. Consigne :
+4. **Fais-la relire par un agent neuf**, au niveau de modèle intermédiaire ; prends le plus capable pour un grand projet ou un projet sensible (sécurité, argent, données personnelles). Donne-lui les chemins de `docs/contexte/` et de la conception, jamais la conversation : c'est ce qui rend sa lecture neuve. Consigne :
 
    > Tu relis ce document de conception comme si tu devais construire le projet demain, avec pour seules informations `docs/contexte/` et ce document. Liste, en citant le passage pour chaque point : (1) chaque endroit où tu ne saurais pas quoi faire ; (2) chaque décision manquante ; (3) chaque contradiction, avec le contexte ou entre deux parties ; (4) chaque anti-objectif que la conception ne prévient pas. Ne corrige rien.
 
-   Si tu ne peux pas lancer d'agent, relis la conception toi-même en répondant à ces quatre listes, puis demande à l'utilisateur de la relire avec elles.
+   Si aucun agent ne peut être lancé, relis la conception toi-même, comme si tu ne l'avais pas écrite, en répondant à ces quatre listes.
 5. **Traite chaque point** : corrige la conception, ou pose la question à l'utilisateur quand le point demande une décision qui lui revient. Relance la relecture après une modification de fond. Au troisième tour, présente les points restants à l'utilisateur au lieu de relancer.
 
-**Fin de l'étape** : la relecture ne renvoie aucun point bloquant, ou chaque point restant est tranché par l'utilisateur ; la conception est écrite avec ses approches écartées ; l'utilisateur l'a relue et validée.
+**Fin de l'étape** : chaque point des quatre listes est corrigé, tranché par l'utilisateur ou écarté avec sa raison ; la conception est écrite avec ses approches écartées ; l'utilisateur l'a relue et validée.
 
 ## Étape 4 : Planifier
 
