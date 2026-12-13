@@ -30,7 +30,7 @@ const PAGE_DES_MODELES = 'sigma/outils.md';
 
 // Mot entier, sans tenir compte de la casse ; « _ » sépare, donc `eglise_id` est repéré et « expression » ne l'est pas pour « express ».
 const motEntier = (mots) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${mots.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
-const INTERDITS = motEntier(['cohanim', 'postgres', 'rls', 'eglise', 'église', 'express']);
+const INTERDITS = motEntier(['cohanim', 'postgres', 'postgresql', 'rls', 'eglise', 'église', 'express']);
 const NOMS_DE_MODELES = motEntier(['opus', 'sonnet', 'haiku']);
 
 const lister = (dossier) =>
@@ -102,13 +102,13 @@ function autoTest() {
       mkdirSync(dirname(join(racine, p)), { recursive: true });
       writeFileSync(join(racine, p), texte);
     };
-    ecrire('sigma/natures/logiciel.md', '# Logiciel\n\nLe projet COHANIM, une base Postgres, une API express, des RLS, une Église, eglise_id.\n');
+    ecrire('sigma/natures/logiciel.md', '# Logiciel\n\nLe projet COHANIM, une base Postgres, un PostgreSQL, une API express, des RLS, une Église, eglise_id.\n');
     ecrire('sigma/natures/recherche.md', '# Recherche\n\nUne expression régulière, une impression, Opus.\n');
     ecrire('sigma/outils.md', '# Outils\n\nOpus, Sonnet, Haiku.\n');
     ecrire('README.md', '# Oholiab\n\n[absent](docs/absent.md) [en ligne](https://exemple.org) [ancre](#haut)\n');
     const problemes = verifier(racine);
     const de = (fichier) => problemes.filter((l) => l.startsWith(`${fichier}:`) || l.startsWith(`${fichier} :`));
-    assert.equal(de('sigma/natures/logiciel.md').length, 6, 'les six mots interdits du faux fichier doivent être repérés');
+    assert.equal(de('sigma/natures/logiciel.md').length, 7, 'les sept mots interdits du faux fichier doivent être repérés');
     assert.deepEqual(de('sigma/natures/recherche.md').map((l) => l.match(/« (.*) »/)[1]), ['Opus'], '« expression » passe, un nom de modèle hors de outils.md est repéré');
     assert.deepEqual(de('sigma/outils.md'), [], 'outils.md admet les noms de modèles');
     assert.deepEqual(de('README.md'), ['README.md : lien cassé vers docs/absent.md'], 'seul le lien relatif cassé est repéré');
