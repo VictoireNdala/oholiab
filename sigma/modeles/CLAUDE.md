@@ -1,1 +1,1 @@
-# Modèle : CLAUDE.md
+@AGENTS.md
