@@ -196,7 +196,7 @@
   - L'intégration par pull request dans une fiche, dans `principes.md` ou dans `connaissances/`, en citant l'issue.
   - Les commandes `gh label create` pour `leçon`, `domaine:<nom>` et `à trier`. Elles sont à lancer par Victoire ; l'agent ne les lance pas.
 
-- [ ] **Étape 3 : écrire `CONTRIBUTING.md` et mettre à jour `README.md`** (déjà écrit en anglais par le contrôleur : remplacer la phrase « A contribution guide… will come » par un lien vers `CONTRIBUTING.md`, garder l'anglais).**
+- [ ] **Étape 3 : écrire `CONTRIBUTING.md` et mettre à jour `README.md`** (déjà écrit en anglais par le contrôleur : remplacer la phrase « A contribution guide… will come » par un lien vers `CONTRIBUTING.md`, garder l'anglais).
   - `CONTRIBUTING.md` explique comment partager une leçon : par l'agent, ou à la main par le formulaire.
   - `README.md` contient :
     - ce qu'est Oholiab ;
