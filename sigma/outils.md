@@ -22,19 +22,22 @@ Chaque besoin a un rôle, le même que dans [roles-et-outils.md](modeles/roles-e
 | Concevoir | Architecte | Écrire la conception ([conception.md](modeles/conception.md)) puis le plan ([plan.md](modeles/plan.md)), les faire relire par un agent neuf ; écrire court et sans ambiguïté tout document qu'un agent lira. | `brainstorming` jusqu'à la conception ; `writing-plans` (un plan tâche par tâche) ; `writing-for-agents` (rédiger `AGENTS.md`, un skill, tout document destiné à des agents). |
 | Construire | Constructeur | Exécuter le plan validé tâche par tâche, un agent par tâche, au niveau de modèle que justifie le prix d'une erreur ; une question d'architecture remonte à l'Architecte. | `subagent-driven-development` (un agent neuf par tâche, relue avant la suivante). |
 | Tester, prouver | Constructeur, Contrôleur | Constructeur : écrire d'abord le test (ou la vérification) qui échoue, puis le travail qui le fait passer. Contrôleur : relancer la commande, la requête, la relecture ou la capture, et lire son résultat avant d'annoncer « fait ». | `test-driven-development` (Constructeur) ; `verification-before-completion` (Contrôleur). |
-| Relire | Contrôleur | Confronter le résultat au plan ; relire avec un agent neuf quand une erreur coûterait cher ; traiter chaque retour avec esprit critique, sans l'appliquer à l'aveugle. | Les skills de revue de code : demander une relecture, relire un diff, traiter une relecture reçue. |
+| Relire | Contrôleur | Confronter le résultat au plan ; relire avec un agent neuf quand une erreur coûterait cher ; traiter chaque retour avec esprit critique, sans l'appliquer à l'aveugle. | Les skills de revue de code : demander une relecture, relire un diff, traiter une relecture reçue ; `grilling` pour éprouver une conception, un protocole ou des conclusions quand ce n'est pas du code. |
 | Publier | Contrôleur | Dans un dépôt : une branche courte par changement, une pull request, la CI quand elle a un sens, les secrets hors du dépôt. Hors dépôt : tout envoi ou toute diffusion attend un accord explicite. | git ; `gh` (pull request, CI, issue). |
+
+Un besoin propre à la nature du projet (suivre un budget, analyser des données) est nommé dans sa fiche de nature, avec la méthode d'abord. Son outil, par exemple un skill de tableur ou d'analyse de données, se range au besoin le plus proche du tableau : le plus souvent Construire, et Tester, prouver pour en vérifier le résultat.
 
 ## Chercher
 
 La recherche sert à deux choses : approfondir le sujet, et trouver les skills et connecteurs qui manquent.
 
-**Méthode.** Une question précise à la fois. Prends la source primaire (texte d'origine, donnée brute, documentation officielle) avant les commentaires. Pour chaque réponse, note ce qu'elle établit, d'où elle vient et sa date. Formule les requêtes avec les termes du domaine seuls, sans nom, client ni donnée du projet. Range le résultat dans `docs/sources/` : un fichier par recherche, nommé `AAAA-MM-JJ-<sujet>.md` ; une affirmation sans source va en fin de fichier, sous « À vérifier ».
+**Méthode.** La source primaire avant les commentaires, chaque réponse avec ce qu'elle établit, son origine et sa date, des requêtes sans nom ni donnée du projet, le résultat rangé dans `docs/sources/`. La méthode complète est aux étapes 3 et 4 de [domaine-inconnu.md](natures/domaine-inconnu.md) ; elle vaut pour toute recherche, pas seulement pour un domaine inconnu.
 
 **Outil.**
 
 - `research` par défaut : il enquête sur des sources primaires et range ses conclusions, sources citées, dans un fichier du projet, si bien que la connaissance reste et nourrit les décisions.
 - `deep-research` quand il faut comparer largement, pour un panorama.
+- Un seul des deux est installé : sers-t'en pour les deux cas (avec `research` seul, un panorama se découpe en plusieurs questions précises) et propose l'autre à l'utilisateur.
 - Aucun des deux n'est installé : cherche toi-même sur le web, lis les pages entières plutôt que les extraits, applique la méthode, et propose les deux skills à l'utilisateur.
 
 **Un outil trouvé** (skill, connecteur, logiciel) est proposé avec son bénéfice, son origine (éditeur, dépôt) et sa date de dernière mise à jour. Il n'est jamais installé sans l'accord de l'utilisateur.

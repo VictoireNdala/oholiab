@@ -1,12 +1,12 @@
 # Principes transférables
 
-Sept défauts, nés chacun d'une erreur ou d'un détour réels, qui valent le plus souvent quelle que soit la nature du projet. Ce sont des **défauts à confirmer**, pas des lois : à l'étape 2 (Cadrer), avant de rédiger `AGENTS.md` et les règles critiques, propose-les à l'utilisateur, un par un et en une phrase. Il confirme, adapte (la forme change avec la nature) ou écarte. Seul ce qu'il confirme entre dans les documents du projet. Dans un petit projet, ne propose que ceux dont le cas se présente déjà.
+Sept défauts, nés d'erreurs ou de détours typiques, qui valent le plus souvent quelle que soit la nature du projet. Ce sont des **défauts à confirmer**, pas des lois : à l'étape 2 (Cadrer), avant de rédiger `AGENTS.md` et les règles critiques, propose-les à l'utilisateur, un par un et en une phrase. Il confirme, adapte (la forme change avec la nature) ou écarte. Seul ce qu'il confirme entre dans les documents du projet. Dans un petit projet, ne propose que ceux dont le cas se présente déjà.
 
 ## 1. Vérifier dans le réel
 
 - **Défaut à confirmer** : on n'annonce « fait » qu'avec une preuve tirée du réel (une commande lancée, une requête, une capture, un fichier relu), jamais avec la mémoire ou l'intention.
 - **Origine** : un nom supposé que personne n'avait vérifié a fait échouer un travail annoncé comme terminé.
-- **Dans le projet** : la vérification de chaque tâche du plan, et la règle fixe « une preuve avant d'annoncer « fait » » d'`AGENTS.md`.
+- **Dans le projet** : la vérification de chaque tâche du plan, et la règle fixe de [SKILL.md](SKILL.md), une preuve avant d'annoncer « fait », que le `roles-et-outils.md` du projet reprend.
 
 ## 2. Une règle critique naît d'une erreur réelle
 
@@ -22,7 +22,7 @@ Sept défauts, nés chacun d'une erreur ou d'un détour réels, qui valent le pl
 
 ## 4. La source de vérité contrôle
 
-- **Défaut à confirmer** : chaque règle se vérifie là où la chose se décide ou se garde, jamais seulement là où on la regarde. Dans un logiciel : là où les données sont servies pour les droits, là où elles sont gardées pour ce qui ne doit jamais être rompu. Ailleurs : le contrat signé plutôt que le message qui l'annonce, la donnée brute plutôt que le tableau qui la résume.
+- **Défaut à confirmer** : chaque règle se vérifie à la source de vérité, c'est-à-dire là où la chose se décide ou se garde, jamais seulement là où on la regarde : l'écran ou le document qui la montre n'en est que le reflet. Dans un logiciel : le serveur pour les droits, la base pour les invariants. Ailleurs : la liste des invités contrôlée à la porte, et pas seulement annoncée dans l'invitation.
 - **Origine** : une restriction posée seulement en façade a été contournée par quiconque s'adressait directement à ce qui détenait la chose.
 - **Dans le projet** : une règle critique, avec la vérification qui la prouve depuis la source (par exemple un appel direct, sans passer par l'écran).
 

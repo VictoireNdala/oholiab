@@ -64,6 +64,7 @@ Choisis l'hébergement (dépôt personnel par défaut, autres options présenté
 *Livrable : le dépôt ou le dossier en place, avec `AGENTS.md` en point d'entrée.*
 
 - Ouvre [outils.md](outils.md) quand tu inventories les skills et connecteurs de la session ou que tu choisis un niveau de modèle.
+- Ouvre [principes.md](principes.md) pour proposer les défauts de méthode à confirmer, avant de rédiger `AGENTS.md` et les règles critiques.
 - Ouvre [modeles/AGENTS.md](modeles/AGENTS.md) quand tu crées le point d'entrée des agents ; [modeles/CLAUDE.md](modeles/CLAUDE.md) pour son pendant Claude Code.
 
 ### 3. Concevoir (Architecte)
