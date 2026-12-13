@@ -2,9 +2,18 @@
 
 Un projet dont le cœur n'est pas un logiciel : un événement, une entreprise, un écrit (livre, rapport), une formation, un chantier, une campagne. Cette fiche s'ouvre à l'étape 1 (Comprendre) : ses questions s'ajoutent à celles du parcours, son squelette et ses outils servent à l'étape 2 (Cadrer).
 
+## Ce qui l'emporte sur le parcours
+
+Quand le projet n'a pas de code ou que l'utilisateur n'est pas technique, ces règles l'emportent sur [nouveau-projet.md](../parcours/nouveau-projet.md) là où ils diffèrent :
+
+- **L'emplacement** est celui qui convient aux personnes du projet : un espace de documents partagé, un dossier sur leur machine. Git ne s'impose pas ; il ne vient que si l'utilisateur le connaît ou le demande. Recommande l'espace partagé dès que plusieurs personnes écrivent, le dossier local sinon.
+- **Le format** : un document que des personnes non techniques lisent ou modifient se tient dans leur outil (traitement de texte, tableur) ; ce document-là fait foi, sans copie en double, et `AGENTS.md` cite son emplacement. Les modèles en donnent alors les rubriques ou les colonnes.
+- **Les mots visibles sont simples.** Les rôles s'annoncent ainsi : celui qui prépare (Architecte), celui qui fait (Constructeur), celui qui vérifie (Contrôleur) ; la correspondance s'écrit une fois, dans `AGENTS.md`. Un `README.md` de trois lignes dit aux personnes quoi ouvrir en premier, `AGENTS.md` restant pour les agents.
+- **Le registre des engagements et le budget** naissent au cadrage, d'après [registre-engagements.md](../modeles/registre-engagements.md) et [budget.md](../modeles/budget.md), dès qu'une dépense ou un engagement envers un tiers est en jeu. Un engagement pris avant l'arrivée d'Oholiab (acompte, contrat) y entre comme « déjà pris », avec l'accord tel qu'il a été donné.
+
 ## Questions de la nature
 
-Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Elles précisent ce que le parcours a déjà posé sur le décideur, le budget et l'irréversible : saute la question dont la réponse figure déjà au contexte.
+Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Elles précisent ce que le parcours a déjà posé sur le décideur, le budget et l'irréversible : saute la question dont la réponse figure déjà dans la conversation ou au contexte.
 
 | # | Question | Ce que la réponse change |
 |---|---|---|
@@ -16,7 +25,7 @@ Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui corr
 | H6 | Quelles règles extérieures s'appliquent : autorisations, assurances, droits d'auteur, obligations légales, sécurité des personnes ? | Les recherches à lancer avant de concevoir, les vérifications du plan, ce qui reste interdit quoi qu'on décide. |
 | H7 | Quel signe, avant la fin, montrerait que ça tourne mal, et à quel moment décide-t-on de réduire ou d'arrêter ? | Les jalons de contrôle, la condition de sortie de chaque phase. |
 
-**Petit projet.** H3 et H4 suffisent presque toujours : la date qui ne bouge pas et ce qui ne se rattrape pas. Ajoute H2 dès que de l'argent est engagé, H6 dès que des personnes extérieures sont concernées.
+**Petit projet.** H3, H4 et H5 suffisent presque toujours : la date qui ne bouge pas, ce qui ne se rattrape pas, ce dont on dépend. Ajoute H2 dès que de l'argent est engagé, H6 dès que des personnes extérieures sont concernées, et H7 en une ligne (« à quel signe et à quelle date réduit-on ou arrête-t-on ? »).
 
 ## Squelette
 
@@ -24,12 +33,12 @@ Les documents du tableau « Squelette » de [nouveau-projet.md](../parcours/nouv
 
 | Document | Hors informatique |
 |---|---|
-| `docs/conventions/regles-critiques.md` | Les incidents : une règle par incident réel (ce qui a mal tourné, ce qu'on fait désormais), avec la vérification qui l'attrape. |
+| `docs/conventions/regles-critiques.md` | Les incidents : une règle par incident réel, y compris un incident passé que l'utilisateur rapporte (ce qui a mal tourné, ce qu'on fait désormais), avec la vérification qui l'attrape. |
 | `docs/conception/` | Des dossiers de conception : le programme d'un événement, l'offre d'une entreprise, le plan d'un livre, le parcours d'une formation. |
 | `docs/plans/` | Des plans d'action : chaque action a son responsable, sa date et sa preuve de réalisation. |
 | `docs/audits/` | Des bilans : état des lieux daté d'une organisation, d'un budget ou d'un événement terminé, constats numérotés avec leur preuve. |
 | `docs/guides/` | Selon le besoin : créé seulement quand un geste se répète (liste de contrôle du jour J, consignes aux bénévoles, gabarit de facture). |
-| `docs/sources/` | Devis, règlements, tarifs, textes de référence, avec leur date. |
+| `docs/sources/` | Devis, règlements, tarifs, textes de référence, avec leur date ; une pièce qui contient des coordonnées privées se range masquée. |
 
 Les autres documents (`AGENTS.md`, `CLAUDE.md`, `docs/contexte/`, `roles-et-outils.md`, `docs/decisions/`, `docs/feuille-de-route.md`, `docs/historique/journal.md`) s'appliquent tels quels.
 
@@ -39,10 +48,10 @@ Méthode d'abord, outil ensuite ; chaque outil sert s'il est présent et se prop
 
 | Besoin | Méthode | Outil qui l'accélère |
 |---|---|---|
-| Suivre le budget | Un tableau : poste, prévu, engagé, payé, reste ; mis à jour à chaque engagement. | Un skill de tableur. |
+| Suivre le budget et les engagements | Le budget et le registre des engagements (voir plus haut), mis à jour à chaque engagement. | Un skill de tableur. |
 | Tenir l'échéancier | Un planning à rebours depuis chaque date fixe, avec un responsable par jalon. | Un tableur ou un calendrier partagé. |
 | Connaître règles, tarifs et prestataires | Lire la source officielle (site de l'autorité, conditions du prestataire), demander des devis écrits. | `research`. |
-| Travailler à plusieurs | Un seul document de référence par sujet, l'historique des versions pour revenir en arrière. | Un espace de documents partagé (voir « Hébergement » dans [nouveau-projet.md](../parcours/nouveau-projet.md)). |
+| Travailler à plusieurs | Un seul document de référence par sujet, l'historique des versions pour revenir en arrière. | Un espace de documents partagé (voir plus haut). |
 | Garder les preuves | Ranger chaque confirmation, devis et accord par date dans le dossier du projet. | Le dossier du projet, `docs/sources/`. |
 
 ## Pièges à proposer comme anti-objectifs

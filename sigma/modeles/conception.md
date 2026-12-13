@@ -2,9 +2,10 @@ Rôle : fixer, avant tout travail, ce que le projet doit faire et par quelle app
 
 # Conception : {sujet}
 
-<!-- Consigne, à retirer : un fichier daté dans `docs/conception/AAAA-MM-JJ-sujet.md`. Petit projet : une page, sections courtes. Garde les approches écartées avec la raison de l'écart. Un emplacement à alternatives se remplace en entier. -->
+<!-- Consigne, à retirer : un fichier daté dans `docs/conception/AAAA-MM-JJ-sujet.md`. Longueur : celle que fixe la règle de proportion de SKILL.md pour la taille du projet ; sections courtes. Une décision citée se résume ici en une ligne, avec son lien. Garde les approches écartées avec la raison de l'écart. Un emplacement à alternatives se remplace en entier. -->
 
-- Statut : {à valider | validée par {nom} le {date}}
+- Statut : {à valider | validée par {qui décide} le {date}}
+- Relecture : {agent neuf, personne extérieure à la conception, ou l'auteur faute de mieux}
 - Date : {date}
 - Contexte : `docs/contexte/projet.md`
 
@@ -33,7 +34,7 @@ Comment {faire X} sous {les contraintes Y} sans {provoquer l'anti-objectif Z} ?
 
 ## 5. Conception
 
-{Le cœur, par parties. Logiciel : composants, données, interfaces, droits. Recherche : protocole (question, sources, méthode d'analyse, critère de réfutation), écrit avant la collecte. Hors informatique : programme, offre, plan, parcours.}
+{Le cœur, par parties. Logiciel : composants, données, interfaces, droits ou garde-fous, plateformes visées. Recherche : protocole (question, sources, méthode d'analyse, critère de réfutation), écrit avant la collecte. Hors informatique : programme, offre, plan, parcours.}
 
 ## 6. Comment on saura que c'est réussi
 

@@ -6,7 +6,7 @@ Rôle : consigner un choix structurant et ses raisons, pour ne pas le rediscuter
 
 - Statut : {proposée | acceptée | remplacée par NNNN | abandonnée}
 - Date : {date}
-- Décideur : {nom}
+- Décideur ou règle de décision : {nom, ou règle par seuil ou par vote, avec les personnes qui ont donné leur accord}
 
 ## Contexte
 
