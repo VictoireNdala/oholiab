@@ -12,7 +12,7 @@
 
 ## Contraintes globales
 
-- Tout est rédigé en français. L'agent répond dans la langue de l'utilisateur, et les documents du projet de l'utilisateur sont écrits dans sa langue (§5.13).
+- Tout est rédigé en français, sauf `README.md`, écrit en anglais pour la visibilité (choix de Victoire, 13 décembre 2026). L'agent répond dans la langue de l'utilisateur, et les documents du projet de l'utilisateur sont écrits dans sa langue (§5.13).
 - `sigma/SKILL.md` fait **moins de 200 lignes**. Chaque fiche est ouverte seulement quand son cas se présente (§6).
 - Les modèles d'IA sont désignés par **niveau** (« le plus capable », « intermédiaire », « rapide »). Un nom n'apparaît que dans la colonne « exemple au 13 décembre 2026 » de `outils.md` (§3, §5.7).
 - Aucun outil obligatoire : `gh`, CodeGraph et floorplan servent s'ils sont présents et sont proposés sinon. Chaque fiche décrit d'abord la méthode, puis l'outil qui l'accélère (§3, §5.12).
@@ -196,7 +196,7 @@
   - L'intégration par pull request dans une fiche, dans `principes.md` ou dans `connaissances/`, en citant l'issue.
   - Les commandes `gh label create` pour `leçon`, `domaine:<nom>` et `à trier`. Elles sont à lancer par Victoire ; l'agent ne les lance pas.
 
-- [ ] **Étape 3 : écrire `CONTRIBUTING.md` et `README.md`.**
+- [ ] **Étape 3 : écrire `CONTRIBUTING.md` et mettre à jour `README.md`** (déjà écrit en anglais par le contrôleur : remplacer la phrase « A contribution guide… will come » par un lien vers `CONTRIBUTING.md`, garder l'anglais).**
   - `CONTRIBUTING.md` explique comment partager une leçon : par l'agent, ou à la main par le formulaire.
   - `README.md` contient :
     - ce qu'est Oholiab ;
