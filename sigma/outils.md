@@ -8,7 +8,7 @@ Cette fiche s'ouvre à l'étape 2 (Cadrer), quand tu inventories les outils de l
 
 1. **Liste** ce dont la session dispose : les skills, les connecteurs (accès à un service), les commandes (`git`, `gh` ; `gh auth status` dit s'il est connecté), un index du code (dossier `.codegraph/` pour CodeGraph), une carte du code (dossier `floorplan/`). Ne crée aucun index ni aucune carte sans l'accord de l'utilisateur.
 2. **Range** chaque outil au besoin qu'il couvre (tableau ci-dessous), sous le rôle qui s'en sert. Un outil qui couvre plusieurs besoins figure à chacun ; un outil qui n'en couvre aucun reste hors du tableau.
-3. **Écris** le résultat dans `docs/conventions/roles-et-outils.md`, d'après [roles-et-outils.md](modeles/roles-et-outils.md) : la date de l'inventaire, un outil ou « à la main » par besoin, les outils absents mais utiles. Écris le nom que la session affiche : selon l'installation, un préfixe de plugin précède les noms courts de cette fiche.
+3. **Écris** le résultat dans `docs/conventions/roles-et-outils.md`, d'après [roles-et-outils.md](modeles/roles-et-outils.md) : la date de l'inventaire, un outil ou la méthode à la main par besoin, les outils absents mais utiles. Écris le nom que la session affiche : selon l'installation, un préfixe de plugin précède les noms courts de cette fiche (par exemple `<plugin>:brainstorming` pour `brainstorming`).
 4. **Propose** à l'utilisateur chaque outil absent mais utile, avec son bénéfice.
 
 ## Les sept besoins, par rôle
@@ -31,14 +31,14 @@ Un besoin propre à la nature du projet (suivre un budget, analyser des données
 
 La recherche sert à deux choses : approfondir le sujet, et trouver les skills et connecteurs qui manquent.
 
-**Méthode.** La source primaire avant les commentaires, chaque réponse avec ce qu'elle établit, son origine et sa date, des requêtes sans nom ni donnée du projet, le résultat rangé dans `docs/sources/`. La méthode complète est aux étapes 3 et 4 de [domaine-inconnu.md](natures/domaine-inconnu.md) ; elle vaut pour toute recherche, pas seulement pour un domaine inconnu.
+**Méthode.** La source primaire avant les commentaires, chaque réponse avec ce qu'elle établit, son origine, sa date et ce qui en a été lu, des requêtes conformes à la règle fixe « Ce qui quitte la machine » de [SKILL.md](SKILL.md), le résultat rangé dans `docs/sources/`. La méthode complète est aux étapes 3 et 4 de [domaine-inconnu.md](natures/domaine-inconnu.md) ; elle vaut pour toute recherche, pas seulement pour un domaine inconnu.
 
 **Outil.**
 
 - `research` par défaut : il enquête sur des sources primaires et range ses conclusions, sources citées, dans un fichier du projet, si bien que la connaissance reste et nourrit les décisions.
 - `deep-research` quand il faut comparer largement, pour un panorama.
 - Un seul des deux est installé : sers-t'en pour les deux cas (avec `research` seul, un panorama se découpe en plusieurs questions précises) et propose l'autre à l'utilisateur.
-- Aucun des deux n'est installé : cherche toi-même sur le web, lis les pages entières plutôt que les extraits, applique la méthode, et propose les deux skills à l'utilisateur.
+- Aucun des deux n'est installé : cherche toi-même sur le web, applique la méthode, et propose les deux skills à l'utilisateur, une seule fois dans le travail.
 
 **Un outil trouvé** (skill, connecteur, logiciel) est proposé avec son bénéfice, son origine (éditeur, dépôt) et sa date de dernière mise à jour. Il n'est jamais installé sans l'accord de l'utilisateur.
 
@@ -48,7 +48,7 @@ Choisis le niveau selon le prix d'une erreur et le jugement requis, pas selon la
 
 | Niveau | Pour | Exemple au 13 décembre 2026 |
 |---|---|---|
-| Le plus capable | Comprendre, concevoir, trancher ; relecture finale ; tout ce qui touche à la sécurité, aux droits, à l'argent, aux données personnelles | Opus |
+| Le plus capable | Comprendre, concevoir, trancher ; relecture finale ; tout ce qui touche à la sécurité, aux droits, à l'argent, aux données personnelles, à une opération irréversible | Opus |
 | Intermédiaire | Construire d'après un plan clair ; relecture d'une tâche ; rédaction | Sonnet |
 | Rapide | Recherche de fichier, extraction, mise en forme, revérification d'une petite correction | Haiku |
 

@@ -13,7 +13,7 @@ AI agents build fast, often faster than anyone can check. Oholiab slows down the
 Oholiab walks the agent through seven steps. Each step ends with something the user validates:
 
 1. **Understand**: the project's nature, its stakes, and what would count as failure even if it "works". The agent asks deep questions one at a time and researches the subject.
-2. **Frame**: hosting (a personal git repository by default, with the alternatives laid out), a document skeleton suited to the project's nature, and tools for each role.
+2. **Frame**: hosting suited to the project and to the people who will work on it (a personal git repository for software, a shared folder for a non-technical team, with the alternatives laid out), a document skeleton suited to the project's nature, and tools for each role.
 3. **Design**: compare approaches, let the user choose, write the design, and have it read by a fresh agent as if it had to build it.
 4. **Plan**: tasks, each with its expected check.
 5. **Build**: carry out the validated plan, with the right AI model tier for each task.
@@ -70,7 +70,7 @@ To update, run `git pull` in the cloned folder.
 
 ## Use
 
-Ask your agent to start or take over a project: "Use Oholiab to set up this project" or "Use Oholiab to audit this existing repository". The skill is written in French, but the agent answers in your language and writes your project's documents in your language.
+Ask your agent to start or take over a project: "Use Oholiab to set up this project" or "Use Oholiab to audit this existing repository". The skill is written in French, but the agent answers in your language and writes your project's documents, and names its folders, in your language.
 
 ### Recommended companion skills
 
@@ -89,7 +89,7 @@ Oholiab keeps two separate memories:
 - **Your personal memory** stays on your machine in `~/.oholiab/memoire/` (`%USERPROFILE%\.oholiab\memoire\` on Windows), with its own local git history. It is never pushed anywhere.
 - **Common knowledge** lives in this repository under `sigma/connaissances/`. It grows only through lessons that users choose to share and that the maintainers accept.
 
-**Nothing leaves your machine without your explicit "yes" for that exact text.** When a lesson could help others, the agent rewrites it in general terms, removing project, client and personal names and any data. It shows you the full text and asks. If you agree and the GitHub CLI (`gh`) is signed in, it opens an issue on this repository. Otherwise, the lesson waits locally and the agent offers it again next time.
+**Nothing from your project leaves your machine without your explicit "yes" for that exact text.** Only generic web searches, containing no name, data or text from your project, go out without asking. When a lesson could help others, the agent rewrites it in general terms, removing project, client and personal names and any data. It shows you the full text and asks. If you agree and the GitHub CLI (`gh`) is signed in, it opens an issue on this repository. Otherwise, the lesson waits locally and is offered again once `gh` is signed in. You can withdraw it at any time, with or without `gh`.
 
 ## Contributing
 

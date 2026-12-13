@@ -13,10 +13,10 @@ Elles valent pour toute nature de projet et toute taille de travail.
 
 - **Plan validé** : tout travail part d'un plan que l'utilisateur a validé, même une petite correction (son plan tient en une ou deux lignes : voir la règle de proportion).
 - **Preuve** : annonce « fait » avec la preuve, tirée du réel (une commande lancée, une requête, une capture, un fichier relu), jamais de la mémoire ni de l'intention.
-- **Accord explicite** : toute opération irréversible (suppression, renommage de données, purge d'historique, écrasement, envoi) attend un accord donné pour cette opération précise.
-- **Rien ne quitte la machine** sans un « oui » pour ce texte précis. Un « oui » vaut pour une seule leçon.
+- **Accord explicite** : toute opération irréversible (suppression, renommage de données, purge d'historique, écrasement d'un fichier de l'utilisateur ou déjà commité, envoi, paiement, publication) attend un accord donné pour cette opération précise.
+- **Ce qui quitte la machine** : une recherche ou une lecture web générique (termes du domaine, page publique comme une page de tarifs) part sans « oui » si elle ne contient ni nom, ni donnée, ni texte du projet ou de l'utilisateur ; cite-la dans ton compte rendu. Tout ce qui contient quelque chose du projet ou de l'utilisateur, et toute publication (issue, push, envoi, dépôt ou espace distant), attend un « oui » pour ce texte précis. Un « oui » vaut pour un seul texte : une seule leçon, un seul envoi.
 - **Règles d'Oholiab** : elles ne changent que sur l'accord de l'utilisateur. Une leçon qui les remet en cause devient une proposition de modification.
-- **Langue** : réponds dans la langue de l'utilisateur. Les documents du projet sont écrits dans sa langue ; les modèles de `modeles/`, en français, sont traduits à la création.
+- **Langue** : réponds dans la langue de l'utilisateur. Les documents du projet sont écrits dans la langue du projet, et les dossiers et documents créés y portent leur nom : les fiches gardent les noms français comme référence, et la seule table d'équivalence est la section « Noms dans la langue du projet » de [parcours/nouveau-projet.md](parcours/nouveau-projet.md). `AGENTS.md`, `CLAUDE.md` et `README.md` gardent leur nom. Les modèles de `modeles/`, en français, sont traduits à la création. Dans le texte, écris les dates à la manière de l'utilisateur ; garde AAAA-MM-JJ pour les noms de fichiers.
 - **Outils** : aucun n'est obligatoire. `gh`, CodeGraph, floorplan et les skills tiers servent s'ils sont présents et sont proposés sinon ; n'installe rien sans accord. Chaque fiche donne la méthode d'abord, l'outil qui l'accélère ensuite.
 - **Modèles d'IA** : désigne-les par niveau (le plus capable, intermédiaire, rapide), selon le prix d'une erreur et non selon la phase. Table dans [outils.md](outils.md).
 
@@ -30,36 +30,48 @@ Ouvre [modeles/roles-et-outils.md](modeles/roles-et-outils.md) quand tu réparti
 
 ## Au début de chaque travail
 
-1. **Premier usage** : si `~/.oholiab/memoire/` n'existe pas (Windows : `%USERPROFILE%\.oholiab\memoire\`), ouvre [apprendre.md](apprendre.md) : sa procédure crée le dossier et y initialise un dépôt git local.
-2. **Lis les deux mémoires en entier**, avant la première question : la mémoire personnelle (`lecons.md` et `domaines/` sous `~/.oholiab/memoire/`) et la connaissance commune ([connaissances/lecons.md](connaissances/lecons.md) et [connaissances/domaines/](connaissances/domaines/), où se trouve le profil du domaine). Retiens le profil du domaine et les leçons qui s'appliquent. Si `~/.oholiab/memoire/a-partager/` contient une leçon en attente, ouvre [apprendre.md](apprendre.md) pour la reproposer.
-3. **Évalue la taille** du travail et dis-la à l'utilisateur, qui peut la corriger. Règle de proportion :
-   - petite correction : Comprendre se limite à relire ce qu'elle touche ; Concevoir est sauté ; Cadrer est sauté si le projet est déjà cadré ; Planifier se réduit à un plan d'une ou deux lignes, dit à l'utilisateur et validé par lui ; Apprendre se réduit à « une leçon à garder ? » ; Contrôler ne se saute jamais ;
-   - petit projet : conception et plan tiennent chacun sur une page ;
-   - grand projet : les sept étapes en entier.
+1. **Premier usage** : si `~/.oholiab/memoire/` n'existe pas (Windows : `%USERPROFILE%\.oholiab\memoire\`), ouvre [apprendre.md](apprendre.md) et lis seulement sa section « Premier usage », avec « L'en-tête de chaque bloc de commandes » : elle crée le dossier et y initialise un dépôt git local.
+2. **Lis les deux mémoires**, avant la première question : `lecons.md` de la mémoire personnelle (sous `~/.oholiab/memoire/`) et [connaissances/lecons.md](connaissances/lecons.md), en entier ; la liste des profils de `domaines/` dans les deux. Retiens les leçons qui s'appliquent ; ouvre le profil du domaine une fois le domaine nommé. Si `~/.oholiab/memoire/a-partager/` contient une leçon en attente, ouvre la section 6 d'[apprendre.md](apprendre.md).
+3. **Évalue la taille** d'après les critères ci-dessous, et dis-la à l'utilisateur avec le critère qui l'a décidée ; il peut la corriger.
+
+| Taille | Critères observables |
+|---|---|
+| Petite correction | Un changement précis dans un projet qui existe : quelques fichiers ou une seule pièce, une session, sans nouvelle fonction ni nouveau choix de fond. |
+| Petit projet | Tout projet qui n'a pas au moins deux des marques du grand projet. |
+| Grand projet | Au moins deux de ces marques : trois personnes ou plus ; plus de trois mois ; plusieurs livrables ou phases ; de l'argent de tiers, des données personnelles ou des utilisateurs réels ; une échéance externe qui ne bouge pas. |
+
+**Règle de proportion.** Les règles de proportion de ce fichier, des parcours et des fiches se cumulent : quand deux s'appliquent, la plus légère l'emporte, et un petit projet ne reçoit jamais le parcours d'un grand. Deux constantes, quelle que soit la taille : la question de l'irréversible (« qu'est-ce qui ne se rattrape pas si c'est mal fait ? ») est toujours posée ou, pour une petite correction, répondue dans le plan ; Contrôler n'est jamais sauté. Une question dont la réponse figure déjà dans la conversation ou dans un document du projet ne se repose pas : cite la réponse et sa source, et demande seulement « c'est toujours vrai ? ».
+
+- **Petite correction** : Comprendre se limite à relire ce qu'elle touche, sans parcours ni fiche de nature ; Cadrer et Concevoir sont sautés, même dans un projet qui n'est pas cadré. Le plan, d'une ou deux lignes, dit ce qui change, s'il touche à de l'irréversible, la vérification et le commit éventuel (branche courante par défaut) ; c'est la seule validation. Dans un projet sans audit, ce message ajoute une phrase : « Je peux proposer un audit à part, après cette correction. » Contrôler livre la preuve montrée ; le journal ne s'écrit que si le projet en a déjà un. La preuve et « Une leçon à garder ? » tiennent dans le même message (suite dans [apprendre.md](apprendre.md), « L'étape Apprendre »).
+- **Petit projet** : au plus six questions de fond à l'étape 1, toutes fiches comprises ; les confirmations regroupées : les principes en une seule liste, à laquelle l'utilisateur répond d'un coup, et le cadrage validé en un seul message ; une conception et un plan courts (une soixantaine de lignes chacun, huit tâches au plus).
+- **Grand projet** : les sept étapes, chacune avec les documents les plus courts qui suffisent ; au plus douze questions de fond à l'étape 1, deux questions voisines par message quand l'utilisateur débute.
 
 ## Les sept étapes
 
-Chaque étape se termine par un **livrable**. L'étape suivante n'en part qu'une fois ce livrable validé par l'utilisateur.
+Chaque étape se termine par un **livrable**. L'étape suivante n'en part qu'une fois ce livrable validé par l'utilisateur. Pour faire valider un document, présente d'abord un résumé de quelques lignes et les points qui demandent son choix, puis le fichier ; demande-lui ce qu'il corrige ou qu'il confirme l'avoir lu.
 
-Deux parcours détaillent les étapes ; le point de départ désigne le bon :
+Deux parcours détaillent les étapes ; le point de départ désigne le bon (sauf pour une petite correction, qui n'en ouvre aucun) :
 
-- Ouvre [parcours/nouveau-projet.md](parcours/nouveau-projet.md) quand le projet part de zéro : il détaille les étapes 1 à 4.
-- Ouvre [parcours/projet-existant.md](parcours/projet-existant.md) quand le projet existe déjà : il remplace l'étape 1. Son livrable devient l'audit daté et la feuille de route de remédiation, validés. L'étape 2 ajoute alors le squelette sans rien casser (chaque déplacement dans son propre commit).
+- Ouvre [parcours/nouveau-projet.md](parcours/nouveau-projet.md) quand le projet part de zéro : il détaille les étapes 1 à 4. Un engagement déjà pris (contrat, acompte) ne fait pas d'un projet un projet existant.
+- Ouvre [parcours/projet-existant.md](parcours/projet-existant.md) quand un dossier de travail existe déjà (code, documents, données) : il remplace l'étape 1. Son livrable devient l'audit daté et la feuille de route de remédiation, validés. L'étape 2 ajoute alors le squelette sans rien casser.
 
 ### 1. Comprendre
 
 Cerne la nature, l'enjeu, la portée, et ce qui ferait échouer le projet même s'il « marche ». Pose les questions de fond une à une, en disant ce que la réponse changerait. Fais une recherche quand le sujet l'exige.
 
-*Livrable : la fiche « contexte », validée. Écris-la dans `docs/contexte/` du dossier du projet : l'étape 1 crée ce seul dossier, l'étape 2 y ajoute le reste du squelette.*
+*Livrable : la fiche « contexte », validée. Avant toute écriture sur le disque, l'emplacement du projet est décidé avec l'utilisateur (le parcours le demande d'abord). L'étape 1 crée `docs/contexte/` et, si une recherche a lieu, `docs/sources/` ; l'étape 2 ajoute le reste du squelette.*
 
-- Ouvre [natures/logiciel.md](natures/logiciel.md) quand le projet produit un logiciel (SaaS, système, bibliothèque, mobile, embarqué).
-- Ouvre [natures/recherche.md](natures/recherche.md) quand le projet répond à une question par une enquête ou une expérience.
-- Ouvre [natures/hors-informatique.md](natures/hors-informatique.md) quand le projet est un événement, une entreprise, un écrit, une formation.
-- Ouvre [natures/domaine-inconnu.md](natures/domaine-inconnu.md) quand le domaine est nouveau pour toi et qu'aucun profil n'existe ni dans la mémoire personnelle ni dans `connaissances/domaines/`.
+Ouvre la fiche de nature qui convient :
+
+- [natures/logiciel.md](natures/logiciel.md) quand le projet produit un logiciel (SaaS, site web, système, bibliothèque, mobile, embarqué) ;
+- [natures/recherche.md](natures/recherche.md) quand le projet répond à une question par une enquête ou une expérience ;
+- [natures/hors-informatique.md](natures/hors-informatique.md) quand le projet est un événement, une entreprise, un écrit, une formation ; elle l'emporte sur le parcours quand le projet n'a pas de code ou que l'utilisateur n'est pas technique.
+
+En plus de la fiche de nature, ouvre [natures/domaine-inconnu.md](natures/domaine-inconnu.md) quand aucun profil du domaine n'existe dans les deux mémoires et qu'aucun glossaire du projet ne le couvre, même si le domaine t'est familier. Cette fiche fixe l'ordre entre ses questions et celles de Comprendre.
 
 ### 2. Cadrer
 
-Choisis l'hébergement (dépôt personnel par défaut, autres options présentées avec leur prix), crée le squelette documentaire adapté à la nature, range les outils par rôle.
+Choisis l'hébergement (celui que la fiche de nature désigne, les autres options présentées avec leur prix), crée le squelette documentaire adapté à la nature, range les outils par rôle.
 
 *Livrable : le dépôt ou le dossier en place, avec `AGENTS.md` en point d'entrée.*
 
@@ -97,7 +109,7 @@ Exécute le plan tâche par tâche, un agent par tâche, au niveau de modèle qu
 
 Vérifie dans le réel, relis, confronte le résultat au plan, puis renvoie au Constructeur ou à l'Architecte ce qui s'écarte. Relis avec un agent neuf quand une erreur coûterait cher.
 
-*Livrable : les preuves et une entrée datée dans le journal.*
+*Livrable : les preuves et une entrée datée dans le journal (petite correction : voir la règle de proportion).*
 
 - Ouvre [modeles/journal.md](modeles/journal.md) quand tu clos une session.
 - Ouvre [modeles/regles-critiques.md](modeles/regles-critiques.md) quand une erreur réelle mérite de devenir une règle.
@@ -105,7 +117,7 @@ Vérifie dans le réel, relis, confronte le résultat au plan, puis renvoie au C
 
 ### 7. Apprendre
 
-Fais la rétrospective, propose les leçons, fais-les valider, écris-les et commite-les dans la mémoire personnelle. Ne pousse rien. Propose ensuite le partage d'une leçon qui vaut au-delà du projet.
+Fais la rétrospective, propose les leçons, fais-les valider, écris-les et commite-les dans la mémoire personnelle. Ne pousse rien. Propose ensuite le partage d'une leçon qui vaut au-delà du projet. Une session qui s'arrête avant l'étape 7 se clôt quand même sur « Une leçon à garder ? ».
 
 *Livrable : les leçons validées, écrites et commitées.*
 
