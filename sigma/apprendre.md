@@ -13,39 +13,58 @@ La mémoire personnelle contient :
 
 - `domaines/<domaine>.md` : un profil par domaine (format plus bas) ;
 - `lecons.md` : les leçons datées, une par ligne ;
-- `a-partager/` : les leçons validées pour le partage, en attente d'envoi, un fichier par leçon.
+- `a-partager/` : les leçons validées pour le partage, en attente d'envoi, un fichier par leçon ; `a-partager/ne-plus-proposer/` garde celles que l'utilisateur ne veut plus voir reproposées.
 
 Rien de propre au projet (noms, clients, données) n'entre dans la mémoire commune. La mémoire du projet reste dans le projet : son journal, ses décisions et ses règles critiques sont dans son dossier `docs/`.
 
+### Le chemin dans les commandes
+
+Toutes les commandes de cette fiche désignent la mémoire par `$M`, entre guillemets doubles, ce qui marche en bash comme en PowerShell. Définis-le d'abord dans le shell de la session :
+
+| Shell | Définition |
+|---|---|
+| bash, zsh, Git Bash | `M="$HOME/.oholiab/memoire"` |
+| PowerShell (Windows PowerShell 5.1 compris) | `$M = "$env:USERPROFILE\.oholiab\memoire"` |
+
+N'écris jamais `~` dans une commande PowerShell : git ne le comprend pas. Mets des guillemets autour de chaque chemin : le dossier personnel peut contenir une espace.
+
 ### Premier usage
 
-Si `~/.oholiab/memoire/` n'existe pas, crée-la et annonce-le à l'utilisateur en une ligne (le chemin et ce qu'elle contient).
+Si la mémoire n'existe pas, crée-la et annonce-le à l'utilisateur en une ligne (le chemin et ce qu'elle contient).
 
 1. Crée `domaines/` et `a-partager/`, chacun avec un fichier vide `.gitkeep` (git ne garde pas un dossier vide).
-2. Crée `lecons.md`, réduit à son titre `# Leçons`.
+2. Crée `lecons.md`, réduit à son titre `# Leçons`, en UTF-8 sans BOM.
 3. Lance `git init` dans le dossier, puis un premier commit de ces fichiers. N'ajoute aucun dépôt distant.
 
-Commandes (macOS, Linux, Git Bash) :
+bash, zsh, Git Bash :
 
 ```bash
-M=~/.oholiab/memoire
-mkdir -p "$M/domaines" "$M/a-partager"
-touch "$M/domaines/.gitkeep" "$M/a-partager/.gitkeep"
-printf '# Leçons\n\n' > "$M/lecons.md"
-git -C "$M" init && git -C "$M" add -A && git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"
+M="$HOME/.oholiab/memoire"
+mkdir -p "$M/domaines" "$M/a-partager" &&
+touch "$M/domaines/.gitkeep" "$M/a-partager/.gitkeep" &&
+printf '# Leçons\n\n' > "$M/lecons.md" &&
+git -C "$M" init &&
+git -C "$M" add -A &&
+git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"
 ```
 
-Sous Windows (PowerShell) :
+PowerShell :
 
 ```powershell
+$ErrorActionPreference = 'Stop'
 $M = "$env:USERPROFILE\.oholiab\memoire"
-New-Item -ItemType Directory -Force "$M\domaines", "$M\a-partager" | Out-Null
+New-Item -ItemType Directory "$M\domaines", "$M\a-partager" | Out-Null
 New-Item -ItemType File "$M\domaines\.gitkeep", "$M\a-partager\.gitkeep" | Out-Null
-Set-Content -Encoding utf8 "$M\lecons.md" "# Leçons`n"
-git -C $M init; git -C $M add -A; git -C $M commit -m "Créer la mémoire personnelle d'Oholiab"
+[IO.File]::WriteAllText("$M\lecons.md", "# Leçons`n`n", (New-Object Text.UTF8Encoding $false))
+git -C "$M" init; if ($LASTEXITCODE) { throw "git init a échoué" }
+git -C "$M" add -A; if ($LASTEXITCODE) { throw "git add a échoué" }
+git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"; if ($LASTEXITCODE) { throw "git commit a échoué" }
 ```
 
-Sans git sur la machine : crée les mêmes fichiers sans dépôt, propose à l'utilisateur d'installer git, et saute les commits de cette fiche jusqu'à ce qu'il le soit.
+Les deux variantes s'arrêtent à la première erreur. Montre-la à l'utilisateur.
+
+- **Le commit échoue faute d'identité git** (« Please tell me who you are ») : les fichiers sont créés, seul le commit manque. Propose à l'utilisateur de configurer son identité, pour la mémoire seule (`git -C "$M" config user.name "…"` et `git -C "$M" config user.email "…"`) ou pour toute la machine (`--global` à la place de `-C "$M"`). Il choisit et donne les valeurs ; ne les invente pas et ne lance rien à sa place. Relance ensuite le commit.
+- **git n'est pas installé** : crée les mêmes fichiers sans dépôt, propose à l'utilisateur d'installer git, et saute les commits de cette fiche jusqu'à ce qu'il le soit.
 
 ## Format d'une leçon
 
@@ -95,7 +114,7 @@ Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des t
 1. **Étape 1 (Comprendre)** : quand le domaine est nouveau, [domaine-inconnu.md](natures/domaine-inconnu.md) mène à une ébauche du profil, que l'utilisateur valide avec la fiche « contexte ». Écris-la alors dans `domaines/<domaine>.md` de la mémoire personnelle, sans la commiter.
 2. **Étape 7 (Apprendre)** : enrichis-la de ce que le travail a appris (un piège rencontré, une source qui a servi, un outil, une question qui a compté). Montre les ajouts, fais-les valider, puis commite le profil avec les leçons.
 
-Si le travail s'arrête avant l'étape 7, le profil reste écrit mais non commité : au début du travail suivant, `git -C ~/.oholiab/memoire status` le montre ; propose de le commiter.
+Si le travail s'arrête avant l'étape 7, le profil reste écrit mais non commité : au début du travail suivant, `git -C "$M" status` le montre ; propose de le commiter.
 
 Un profil qui existe déjà dans la mémoire personnelle se lit en entier au début du travail et s'enrichit de la même façon à l'étape 7. Un profil commun ne se modifie pas : ce qui lui manque devient une leçon de son domaine, qui peut se partager.
 
@@ -104,16 +123,16 @@ Un profil qui existe déjà dans la mémoire personnelle se lit en entier au dé
 1. **Rétrospective.** Relis le journal, les preuves et les écarts au plan. Cherche ce qui a coûté (une erreur réelle, un aller-retour, une surprise), ce qui a bien marché et mérite d'être refait, et ce que le domaine t'a appris.
 2. **Propose** les leçons, chacune au format d'une ligne, avec son contexte. Une leçon naît d'un fait du travail, pas d'une idée générale. Ce qui ne vaut que pour ce projet va dans ses propres documents (règle critique, décision, journal), pas dans la mémoire. Pour une petite correction, l'étape se réduit à une question : « Une leçon à garder ? »
 3. **Fais valider** : l'utilisateur garde, corrige ou refuse chaque leçon. Une leçon refusée ne s'écrit nulle part.
-4. **Écris** les leçons validées à la fin de `lecons.md`, et les ajouts validés du profil dans `domaines/<domaine>.md`.
-5. **Commite** dans la mémoire personnelle, avec un message dans la langue de l'utilisateur :
+4. **Écris** les leçons validées à la fin de `lecons.md`, et les ajouts validés du profil dans `domaines/<domaine>.md`, avec ton outil d'écriture de fichier plutôt que par une commande du shell.
+5. **Commite** dans la mémoire personnelle. Le message, dans la langue de l'utilisateur, se met entre guillemets simples, sans apostrophe : bash et PowerShell le prennent alors tel quel.
 
    ```bash
-   git -C ~/.oholiab/memoire add -A
-   git -C ~/.oholiab/memoire commit -m "Leçons du AAAA-MM-JJ : <domaine>"
+   git -C "$M" add -A
+   git -C "$M" commit -m 'Leçons du AAAA-MM-JJ : <domaine>'
    ```
 
    **Ne pousse rien**, même si l'utilisateur a lui-même ajouté un dépôt distant à sa mémoire : pousser reste son geste.
-6. **Montre la preuve** : la sortie de `git -C ~/.oholiab/memoire log -1 --stat`.
+6. **Montre la preuve** : la sortie de `git -C "$M" log -1 --stat`.
 7. **Propose le partage** de chaque leçon qui vaut au-delà du projet (section suivante), une à la fois.
 
 ### Une leçon qui touche une règle d'Oholiab
@@ -136,7 +155,7 @@ Pour une leçon validée qui vaut au-delà du projet, pose cette question :
 
 > Cette leçon pourrait servir aux autres. Veux-tu la partager ?
 
-Un « non » clôt le partage de cette leçon : elle reste dans la mémoire personnelle, et la question ne se repose pas pour elle.
+Un « oui » ici autorise **seulement la réécriture** : rien n'est encore envoyé ni écrit dans `a-partager/`. Un « non » clôt le partage de cette leçon : elle reste dans la mémoire personnelle, et la question ne se repose pas pour elle.
 
 ### 2. La réécriture en version générale
 
@@ -145,21 +164,36 @@ Réécris la leçon et son contexte de sorte qu'aucun lecteur n'y reconnaisse un
 - les noms de projet, de produit, d'entreprise, d'organisation ;
 - les noms de personne, y compris celui de l'utilisateur, les pseudonymes et les identifiants de compte ;
 - les noms de client, de partenaire, de fournisseur ;
+- les adresses électroniques, les numéros de téléphone, les adresses postales, les adresses IP ;
 - toute donnée : chiffres, montants, dates propres au projet, extraits de fichiers, de base de données ou de journaux, captures ;
-- les adresses, liens, chemins de fichiers, noms de machines, de dépôts, de branches ;
+- les extraits de code du projet ; un exemple de code, s'il le faut, se réécrit avec des noms neutres ;
+- les liens, chemins de fichiers, noms de machines, de dépôts, de branches ;
 - les secrets : clés, jetons, mots de passe, même partiels ;
 - les noms propres au projet : tables, champs, variables, documents internes ;
 - les détails rares (un lieu précis, un événement daté, un métier très étroit) qui suffiraient à reconnaître quelqu'un.
 
 Garde le domaine, la leçon et le mécanisme qui l'a fait naître.
 
-**Relis avant de montrer.** Reprends la liste ci-dessus point par point sur le texte réécrit, et dis à l'utilisateur que cette relecture est faite. Si la leçon ne tient plus une fois ces éléments retirés, dis-le et ne la propose pas au partage.
+**Relis avant de montrer.** Reprends la liste ci-dessus point par point sur **tout** le texte qui partira : le titre, la rubrique « Domaine » (un domaine trop étroit désigne quelqu'un : élargis-le), la leçon, le contexte et le texte d'origine. Dis à l'utilisateur que cette relecture est faite. Si la leçon ne tient plus une fois ces éléments retirés, dis-le et ne la propose pas au partage.
 
 **Langue.** La leçon partagée part en français, langue des mainteneurs. Si l'utilisateur travaille dans une autre langue, joins le texte d'origine : sa version générale dans sa langue, relue avec la même liste.
 
-### 3. Montrer le texte en entier
+### 3. Vérifier le compte, puis montrer le texte en entier
 
-Montre dans ta réponse le texte complet qui partira, titre compris, et annonce-le ainsi : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique : n'importe qui pourra la lire. » Le texte suit les rubriques du formulaire d'issue du dépôt :
+L'issue paraîtra sous le compte GitHub de l'utilisateur, qui peut être un compte de travail. Avant de montrer le texte, lance :
+
+```bash
+gh auth status --hostname github.com
+```
+
+Si la commande réussit, lis dans sa sortie le compte actif (« Logged in to github.com account <compte> »). Sinon (`gh` absent ou non connecté sur github.com), il n'y a pas de compte à annoncer.
+
+Montre ensuite dans ta réponse le texte complet qui partira, titre compris, et annonce-le ainsi :
+
+- `gh` connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique, et elle sera publiée sous ton compte GitHub <compte> : n'importe qui pourra la lire. »
+- `gh` non connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique : n'importe qui pourra la lire. Elle attendra sur cette machine que `gh` soit connecté ; je te la remontrerai alors, avec le compte qui la publiera, avant de l'envoyer. »
+
+Le texte suit les rubriques du formulaire d'issue du dépôt :
 
 ```markdown
 # Leçon : <la leçon en quelques mots>
@@ -177,33 +211,55 @@ Montre dans ta réponse le texte complet qui partira, titre compris, et annonce-
 <la version générale dans la langue de l'utilisateur, ou « sans objet » si elle est en français>
 ```
 
-La première ligne, sans `# `, sert aussi de titre à l'issue.
+La première ligne, sans `# `, devient le titre de l'issue. Elle ne contient pas de guillemet droit `"` : Windows PowerShell 5.1 le déformerait en le passant à `gh`.
 
 ### 4. Le « oui »
 
-Attends un « oui » donné pour **ce texte précis**. Un texte modifié, même d'un mot, se montre de nouveau en entier et demande un nouveau « oui ». Une réponse vague (« pourquoi pas », « vas-y pour tout ») n'en est pas un : repose la question pour cette leçon. Un « oui » ne vaut que pour une leçon, jamais pour les suivantes.
+Attends un « oui » donné pour **ce texte précis**, après qu'il a été montré. Un texte modifié, même d'un mot, se montre de nouveau en entier et demande un nouveau « oui ». Une réponse vague (« pourquoi pas », « vas-y pour tout ») n'en est pas un : repose la question pour cette leçon. Un « oui » ne vaut que pour une leçon, jamais pour les suivantes. Sans ce « oui », rien n'est écrit dans `a-partager/`.
 
 ### 5. L'envoi
 
-1. Écris le texte validé, tel quel, dans `a-partager/AAAA-MM-JJ-<sujet>.md` de la mémoire personnelle. Le corps passe par ce fichier, et non par la ligne de commande où il pourrait être déformé.
-2. Vérifie `gh` : `gh auth status`.
-3. **Si `gh auth status` réussit**, montre la commande exacte, titre et chemin compris, puis lance-la :
+1. Écris le texte validé, tel quel, dans `a-partager/AAAA-MM-JJ-<sujet>.md` (sujet en minuscules avec des tirets), avec ton outil d'écriture de fichier et en UTF-8 sans BOM, jamais par une commande du shell. Le titre et le corps partent de ce fichier : aucun texte de la leçon ne passe par une chaîne que le shell interprète, si bien que ce qui part est exactement ce qui a été montré.
+2. **Si `gh` est connecté sur github.com**, montre la commande exacte, le chemin réel du fichier et le titre lu dans le fichier, puis lance-la. Le titre est lu dans la première ligne du fichier, et passé par une variable que le shell ne relit pas.
+
+   bash, zsh, Git Bash :
 
    ```bash
-   gh issue create --repo VictoireNdala/oholiab --label leçon --label "à trier" --title "Leçon : <la leçon en quelques mots>" --body-file <chemin du fichier dans a-partager/>
+   F="$M/a-partager/AAAA-MM-JJ-<sujet>.md"
+   T=$(head -n 1 "$F" | tr -d '\r'); T=${T#'# '}
+   gh issue create --repo github.com/VictoireNdala/oholiab --label leçon --label "à trier" --title "$T" --body-file "$F"
    ```
 
-   - Réussite : montre l'adresse de l'issue que `gh` renvoie ; c'est la preuve. Retire le fichier de `a-partager/` et commite (« Partager la leçon : <sujet> »).
-   - Échec (réseau, étiquette absente, droits) : montre l'erreur, laisse le fichier dans `a-partager/` et commite-le. Ne cherche aucun autre canal.
+   PowerShell :
 
-4. **Si `gh` n'est pas installé ou pas connecté**, la leçon reste dans `a-partager/` : commite-la et dis à l'utilisateur qu'elle sera reproposée à l'usage suivant. Indique que `gh auth login` connecte `gh` ; ne le lance pas à sa place.
+   ```powershell
+   $F = "$M\a-partager\AAAA-MM-JJ-<sujet>.md"
+   $T = (Get-Content -LiteralPath "$F" -TotalCount 1 -Encoding UTF8) -replace '^# ', ''
+   gh issue create --repo github.com/VictoireNdala/oholiab --label leçon --label "à trier" --title $T --body-file "$F"
+   ```
+
+   - Réussite : montre l'adresse de l'issue que `gh` renvoie ; c'est la preuve. Retire le fichier de `a-partager/` et commite (`'Partager la leçon : <sujet>'`).
+   - Échec ou délai dépassé : montre l'erreur. Une issue a pu être créée malgré l'erreur : cherche-la (point 6, étape 2) avant tout nouvel essai. Sinon, laisse le fichier dans `a-partager/` et commite-le. Ne cherche aucun autre canal.
+
+3. **Si `gh` n'est pas installé ou pas connecté**, la leçon reste dans `a-partager/` : commite-la et dis à l'utilisateur qu'elle sera reproposée à l'usage suivant. Indique que `gh auth login` connecte `gh` ; ne le lance pas à sa place.
 
 N'envoie jamais une leçon par un autre moyen (requête web, courriel, autre dépôt).
 
 ### 6. Le nouvel essai, à l'usage suivant
 
-Au début d'un travail, si `a-partager/` contient une leçon (un fichier autre que `.gitkeep`) :
+Au début d'un travail, si `a-partager/` contient directement une leçon (un fichier autre que `.gitkeep` ; le sous-dossier `ne-plus-proposer/` ne compte pas), pour chaque leçon, une à la fois :
 
-1. Lance `gh auth status`. S'il échoue, dis en une ligne combien de leçons attendent et que `gh auth login` permettrait de les envoyer, puis passe au travail.
-2. S'il réussit, pour chaque leçon, une à la fois : montre de nouveau le texte en entier avec la mention « deviendra publique », et redemande le « oui ». Le « oui » d'avant ne vaut plus.
-3. Sur « oui » : l'envoi du point 5, à partir du fichier déjà écrit. Sur « non » : propose de retirer le fichier de `a-partager/` ; sur accord, retire-le et commite. La leçon reste dans `lecons.md`.
+1. Lance `gh auth status --hostname github.com`. S'il échoue, dis en une ligne combien de leçons attendent et que `gh auth login` permettrait de les envoyer, puis passe au travail.
+2. **Cherche si l'issue existe déjà**, avec le titre lu dans le fichier comme au point 5 (`$T`) :
+
+   ```bash
+   gh issue list --repo github.com/VictoireNdala/oholiab --author "@me" --state all --search "$T in:title"
+   ```
+
+   La même ligne marche en PowerShell ; `"@me"` reste entre guillemets, sinon PowerShell lit `@me` comme une variable. Si l'issue existe, montre son adresse, retire le fichier de `a-partager/` et commite : la leçon est déjà partagée.
+3. Sinon, montre de nouveau le texte en entier avec l'annonce du point 3, compte compris, et redemande le « oui ». Le « oui » d'avant ne vaut plus.
+4. Sur « oui » : l'envoi du point 5, à partir du fichier déjà écrit. Sur « non », propose deux choix :
+   - retirer la leçon de la file : le fichier est supprimé, la leçon reste dans `lecons.md` ;
+   - la garder sans plus la proposer : le fichier passe dans `a-partager/ne-plus-proposer/`.
+
+   Applique le choix de l'utilisateur et commite.
