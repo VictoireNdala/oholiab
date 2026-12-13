@@ -20,7 +20,7 @@ Oholiab walks the agent through seven steps. Each step ends with something the u
 6. **Check**: proof in the real world, review, comparison against the plan.
 7. **Learn**: a retrospective, then lessons proposed to the user, validated and kept.
 
-Oholiab sizes the work first. A small fix skips Design and Plan, but never Check.
+Oholiab sizes the work first. A small fix skips Design and gets a one- or two-line plan you approve, but it never skips Check.
 
 ### Three roles
 
