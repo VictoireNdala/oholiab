@@ -93,7 +93,7 @@ Oholiab keeps two separate memories:
 
 ## Contributing
 
-Lessons, corrections and new domain profiles are welcome. A contribution guide (`CONTRIBUTING.md`) will come with sigma.
+Lessons, corrections and new domain profiles are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to share a lesson, either through your agent or by hand with an issue form. It is written in French, the maintainers' language; a lesson is shared in French, with your original text attached if you wrote in another language.
 
 ## The name
 
