@@ -49,7 +49,7 @@ Range les résultats dans `docs/sources/` du dossier du projet (si aucun dossier
 
 ## 5. Proposer le profil du domaine
 
-Le format exact du profil est fixé dans [apprendre.md](../apprendre.md). Ses rubriques sont : vocabulaire, acteurs, pièges, sources fiables, outils utiles, questions de fond. Tire-les de ce que les étapes précédentes ont établi :
+Ouvre [apprendre.md](../apprendre.md) : le format du profil, ses rubriques et ses règles y sont fixés. Remplis chaque rubrique de ce que les étapes précédentes ont établi :
 
 - vocabulaire et acteurs : D1 et D2, corrigés par la recherche ;
 - pièges : D3, D4 et ce que la recherche a trouvé ;
@@ -57,8 +57,6 @@ Le format exact du profil est fixé dans [apprendre.md](../apprendre.md). Ses ru
 - outils utiles : ceux trouvés à l'étape 3 ;
 - questions de fond : celles de l'étape 2 dont la réponse a changé quelque chose.
 
-Le profil vaut pour le domaine entier : aucun nom de personne, de client ou de projet, aucune donnée du projet. Ce qui reste *inconnu* y figure comme tel.
-
-Présente le profil en entier à l'utilisateur, qui le valide, le corrige ou le refuse. Une fois validé, il s'écrit dans la mémoire personnelle comme le décrit [apprendre.md](../apprendre.md). Reprends Comprendre là où tu l'avais laissé : le vocabulaire utile nourrit `docs/contexte/glossaire.md`, que ce domaine nouveau justifie presque toujours.
+C'est une ébauche, faite à la fin de Comprendre. Présente-la en entier à l'utilisateur avec la fiche « contexte » : il la valide, la corrige ou la refuse. Une fois validée, elle s'écrit dans la mémoire personnelle sans être commitée ; l'étape 7 (Apprendre) l'enrichit puis la commite, comme le décrit [apprendre.md](../apprendre.md). Reprends Comprendre là où tu l'avais laissé : le vocabulaire utile nourrit `docs/contexte/glossaire.md`, que ce domaine nouveau justifie presque toujours.
 
 **Fin de l'étape** : l'utilisateur a relu le profil en entier et l'a validé, ou l'a refusé (alors rien n'est écrit dans la mémoire).
