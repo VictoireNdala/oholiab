@@ -29,11 +29,11 @@ Chaque ligne cite sa source. Une zone absente porte « absent » et la commande 
 
 ## Constats
 
-Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour chaque lettre : A1, A2, B1, C1.
+Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour chaque lettre : A1, A2, B1, C1. Hors de cet audit, un document le cite avec la date de l'audit (« A1 du {date} »), pour ne pas le confondre avec la numérotation d'un autre audit. Quand un audit précédent existe, chaque constat repris mentionne son ancien numéro, et chaque ancien constat non repris est noté ouvert, fermé (avec sa preuve) ou non revérifié.
 
 | Lettre | Gravité | Veut dire | Bloquante |
 |---|---|---|---|
-| A | Désastre | Ce que l'utilisateur a nommé désastre à la question 2. | **Oui** : les phases qui la corrigent bloquent tout nouveau travail. |
+| A | Désastre | Ce que l'utilisateur a nommé désastre à la question 2, réalisé ou latent. Un défaut latent (rien n'est exposé aujourd'hui) qui réaliserait le désastre à la première mise en ligne ou au premier usage réel est classé A, et son exposition le dit. | **Oui** : les phases qui la corrigent bloquent tout nouveau travail ; pour un défaut latent, le travail qui mène à ce qui le réaliserait, pas l'usage actuel. |
 | B | Grave | Atteint le but du projet ou ses utilisateurs, sans être le désastre nommé. | Non |
 | C | Gênant | Coûte du temps, de l'argent ou de la confiance, sans atteindre le but. | Non |
 | D | Mineur | Écart de forme, de confort ou de rangement. | Non |
@@ -42,7 +42,8 @@ Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour cha
 
 - Zone : {zone de l'inventaire}
 - Preuve : {ce qu'une autre personne peut relancer ou rouvrir : commande et sortie, fichier et ligne, requête et résultat, capture}
-- Effet : {ce que ça casse, chez qui}
+- Exposition : {réalisée, ou latente : rien d'exposé aujourd'hui, et ce qui la réaliserait}
+- Effet : {ce que ça casse, chez qui, et lequel des désastres nommés}
 - Correction suggérée : {…}
 - Règle : {numéro dans `docs/conventions/regles-critiques.md`, ou « pas de règle : raison » ; obligatoire pour la gravité A ; rempli au temps 3}
 
@@ -50,6 +51,7 @@ Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour cha
 
 - Zone : {…}
 - Preuve : {…}
+- Exposition : {…}
 - Effet : {…}
 - Correction suggérée : {…}
 
