@@ -17,16 +17,34 @@ La mémoire personnelle contient :
 
 Rien de propre au projet (noms, clients, données) n'entre dans la mémoire commune. La mémoire du projet reste dans le projet : son journal, ses décisions et ses règles critiques sont dans son dossier `docs/`.
 
-### Le chemin dans les commandes
+### L'en-tête de chaque bloc de commandes
 
-Toutes les commandes de cette fiche désignent la mémoire par `$M`, entre guillemets doubles, ce qui marche en bash comme en PowerShell. Définis-le d'abord dans le shell de la session :
+Les commandes de cette fiche désignent la mémoire par `$M`. **Les variables ne survivent pas d'un appel au shell à l'autre** : dans un agent comme Claude Code, chaque appel repart d'un shell neuf. Un `$M` défini plus tôt y est vide, et `git -C ""` agit alors dans le dossier courant, c'est-à-dire dans le projet de l'utilisateur. Chaque bloc commence donc par l'en-tête de son shell, recopié tel quel, et ses commandes s'enchaînent de sorte que la première erreur arrête tout.
 
-| Shell | Définition |
-|---|---|
-| bash, zsh, Git Bash | `M="$HOME/.oholiab/memoire"` |
-| PowerShell (Windows PowerShell 5.1 compris) | `$M = "$env:USERPROFILE\.oholiab\memoire"` |
+bash, zsh, Git Bash : l'en-tête, puis les commandes du bloc enchaînées par `&&`.
 
-N'écris jamais `~` dans une commande PowerShell : git ne le comprend pas. Mets des guillemets autour de chaque chemin : le dossier personnel peut contenir une espace.
+```bash
+M="$HOME/.oholiab/memoire"
+P=$(git -C "${M:?}" rev-parse --show-prefix) && [ -z "$P" ] &&
+# … les commandes du bloc, chacune suivie de &&
+```
+
+PowerShell (Windows PowerShell 5.1 compris) : l'en-tête, puis chaque commande git suivie de `if ($LASTEXITCODE) { throw … }`.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$M = "$env:USERPROFILE\.oholiab\memoire"
+if (-not $env:USERPROFILE -or -not $M) { throw "chemin de la mémoire indéfini : arrêt" }
+$P = git -C "$M" rev-parse --show-prefix
+if ($LASTEXITCODE -or $P) { throw "$M n'est pas la racine du dépôt de la mémoire : arrêt" }
+# … les commandes du bloc
+```
+
+L'en-tête vérifie que `$M` est défini et qu'il est la racine du dépôt de la mémoire, et non un dossier d'un autre dépôt : `rev-parse --show-prefix` ne renvoie une chaîne vide qu'à la racine d'un dépôt. Il échoue aussi tant que la mémoire n'existe pas. Les autres règles :
+
+- ajoute les fichiers par leur chemin (`git -C "$M" add -- lecons.md`), jamais par `add -A` ni `add .` ;
+- n'écris jamais `~` dans une commande PowerShell : git ne le comprend pas ;
+- mets des guillemets autour de chaque chemin : le dossier personnel peut contenir une espace.
 
 ### Premier usage
 
@@ -34,17 +52,18 @@ Si la mémoire n'existe pas, crée-la et annonce-le à l'utilisateur en une lign
 
 1. Crée `domaines/` et `a-partager/`, chacun avec un fichier vide `.gitkeep` (git ne garde pas un dossier vide).
 2. Crée `lecons.md`, réduit à son titre `# Leçons`, en UTF-8 sans BOM.
-3. Lance `git init` dans le dossier, puis un premier commit de ces fichiers. N'ajoute aucun dépôt distant.
+3. Lance `git init` dans le dossier, vérifie comme l'en-tête qu'il est la racine du dépôt, puis fais un premier commit de ces fichiers. N'ajoute aucun dépôt distant.
 
 bash, zsh, Git Bash :
 
 ```bash
 M="$HOME/.oholiab/memoire"
-mkdir -p "$M/domaines" "$M/a-partager" &&
+mkdir -p "${M:?}/domaines" "$M/a-partager" &&
 touch "$M/domaines/.gitkeep" "$M/a-partager/.gitkeep" &&
 printf '# Leçons\n\n' > "$M/lecons.md" &&
 git -C "$M" init &&
-git -C "$M" add -A &&
+P=$(git -C "$M" rev-parse --show-prefix) && [ -z "$P" ] &&
+git -C "$M" add -- lecons.md domaines/.gitkeep a-partager/.gitkeep &&
 git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"
 ```
 
@@ -53,17 +72,20 @@ PowerShell :
 ```powershell
 $ErrorActionPreference = 'Stop'
 $M = "$env:USERPROFILE\.oholiab\memoire"
+if (-not $env:USERPROFILE -or -not $M) { throw "chemin de la mémoire indéfini : arrêt" }
 New-Item -ItemType Directory "$M\domaines", "$M\a-partager" | Out-Null
 New-Item -ItemType File "$M\domaines\.gitkeep", "$M\a-partager\.gitkeep" | Out-Null
 [IO.File]::WriteAllText("$M\lecons.md", "# Leçons`n`n", (New-Object Text.UTF8Encoding $false))
 git -C "$M" init; if ($LASTEXITCODE) { throw "git init a échoué" }
-git -C "$M" add -A; if ($LASTEXITCODE) { throw "git add a échoué" }
+$P = git -C "$M" rev-parse --show-prefix
+if ($LASTEXITCODE -or $P) { throw "$M n'est pas la racine du dépôt de la mémoire : arrêt" }
+git -C "$M" add -- lecons.md domaines/.gitkeep a-partager/.gitkeep; if ($LASTEXITCODE) { throw "git add a échoué" }
 git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"; if ($LASTEXITCODE) { throw "git commit a échoué" }
 ```
 
 Les deux variantes s'arrêtent à la première erreur. Montre-la à l'utilisateur.
 
-- **Le commit échoue faute d'identité git** (« Please tell me who you are ») : les fichiers sont créés, seul le commit manque. Propose à l'utilisateur de configurer son identité, pour la mémoire seule (`git -C "$M" config user.name "…"` et `git -C "$M" config user.email "…"`) ou pour toute la machine (`--global` à la place de `-C "$M"`). Il choisit et donne les valeurs ; ne les invente pas et ne lance rien à sa place. Relance ensuite le commit.
+- **Le commit échoue faute d'identité git** (« Please tell me who you are ») : les fichiers sont créés, seul le commit manque. Propose à l'utilisateur de configurer son identité, pour la mémoire seule (`git -C "$M" config user.name "…"` et `git -C "$M" config user.email "…"`) ou pour toute la machine (`--global` à la place de `-C "$M"`). Il choisit et donne les valeurs ; ne les invente pas et ne lance rien à sa place. Ces commandes commencent elles aussi par l'en-tête. Relance ensuite le commit.
 - **git n'est pas installé** : crée les mêmes fichiers sans dépôt, propose à l'utilisateur d'installer git, et saute les commits de cette fiche jusqu'à ce qu'il le soit.
 
 ## Format d'une leçon
@@ -114,7 +136,7 @@ Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des t
 1. **Étape 1 (Comprendre)** : quand le domaine est nouveau, [domaine-inconnu.md](natures/domaine-inconnu.md) mène à une ébauche du profil, que l'utilisateur valide avec la fiche « contexte ». Écris-la alors dans `domaines/<domaine>.md` de la mémoire personnelle, sans la commiter.
 2. **Étape 7 (Apprendre)** : enrichis-la de ce que le travail a appris (un piège rencontré, une source qui a servi, un outil, une question qui a compté). Montre les ajouts, fais-les valider, puis commite le profil avec les leçons.
 
-Si le travail s'arrête avant l'étape 7, le profil reste écrit mais non commité : au début du travail suivant, `git -C "$M" status` le montre ; propose de le commiter.
+Si le travail s'arrête avant l'étape 7, le profil reste écrit mais non commité : au début du travail suivant, `git -C "$M" status --short`, précédé de l'en-tête, le montre ; propose de le commiter.
 
 Un profil qui existe déjà dans la mémoire personnelle se lit en entier au début du travail et s'enrichit de la même façon à l'étape 7. Un profil commun ne se modifie pas : ce qui lui manque devient une leçon de son domaine, qui peut se partager.
 
@@ -126,13 +148,31 @@ Un profil qui existe déjà dans la mémoire personnelle se lit en entier au dé
 4. **Écris** les leçons validées à la fin de `lecons.md`, et les ajouts validés du profil dans `domaines/<domaine>.md`, avec ton outil d'écriture de fichier plutôt que par une commande du shell.
 5. **Commite** dans la mémoire personnelle. Le message, dans la langue de l'utilisateur, se met entre guillemets simples, sans apostrophe : bash et PowerShell le prennent alors tel quel.
 
+   bash, zsh, Git Bash :
+
    ```bash
-   git -C "$M" add -A
-   git -C "$M" commit -m 'Leçons du AAAA-MM-JJ : <domaine>'
+   M="$HOME/.oholiab/memoire"
+   P=$(git -C "${M:?}" rev-parse --show-prefix) && [ -z "$P" ] &&
+   git -C "$M" add -- lecons.md "domaines/<domaine>.md" &&
+   git -C "$M" commit -m 'Leçons du AAAA-MM-JJ : <domaine>' &&
+   git -C "$M" log -1 --stat
    ```
 
-   **Ne pousse rien**, même si l'utilisateur a lui-même ajouté un dépôt distant à sa mémoire : pousser reste son geste.
-6. **Montre la preuve** : la sortie de `git -C "$M" log -1 --stat`.
+   PowerShell :
+
+   ```powershell
+   $ErrorActionPreference = 'Stop'
+   $M = "$env:USERPROFILE\.oholiab\memoire"
+   if (-not $env:USERPROFILE -or -not $M) { throw "chemin de la mémoire indéfini : arrêt" }
+   $P = git -C "$M" rev-parse --show-prefix
+   if ($LASTEXITCODE -or $P) { throw "$M n'est pas la racine du dépôt de la mémoire : arrêt" }
+   git -C "$M" add -- lecons.md "domaines/<domaine>.md"; if ($LASTEXITCODE) { throw "git add a échoué" }
+   git -C "$M" commit -m 'Leçons du AAAA-MM-JJ : <domaine>'; if ($LASTEXITCODE) { throw "git commit a échoué" }
+   git -C "$M" log -1 --stat
+   ```
+
+   Sans profil touché, retire son chemin de `add`. **Ne pousse rien**, même si l'utilisateur a lui-même ajouté un dépôt distant à sa mémoire : pousser reste son geste.
+6. **Montre la preuve** : la sortie de `git -C "$M" log -1 --stat`, dernière commande du bloc.
 7. **Propose le partage** de chaque leçon qui vaut au-delà du projet (section suivante), une à la fois.
 
 ### Une leçon qui touche une règle d'Oholiab
@@ -211,7 +251,7 @@ Le texte suit les rubriques du formulaire d'issue du dépôt :
 <la version générale dans la langue de l'utilisateur, ou « sans objet » si elle est en français>
 ```
 
-La première ligne, sans `# `, devient le titre de l'issue. Elle ne contient pas de guillemet droit `"` : Windows PowerShell 5.1 le déformerait en le passant à `gh`.
+La première ligne, sans `# `, devient le titre de l'issue. Elle ne contient ni guillemet droit `"` ni barre oblique inverse `\` : Windows PowerShell 5.1 les déformerait en passant le titre à `gh`.
 
 ### 4. Le « oui »
 
@@ -225,41 +265,60 @@ Attends un « oui » donné pour **ce texte précis**, après qu'il a été mont
    bash, zsh, Git Bash :
 
    ```bash
-   F="$M/a-partager/AAAA-MM-JJ-<sujet>.md"
-   T=$(head -n 1 "$F" | tr -d '\r'); T=${T#'# '}
+   M="$HOME/.oholiab/memoire"
+   P=$(git -C "${M:?}" rev-parse --show-prefix) && [ -z "$P" ] &&
+   F="$M/a-partager/AAAA-MM-JJ-<sujet>.md" &&
+   T=$(head -n 1 "$F" | tr -d '\r') && T=${T#'# '} &&
    gh issue create --repo github.com/VictoireNdala/oholiab --label leçon --label "à trier" --title "$T" --body-file "$F"
    ```
 
    PowerShell :
 
    ```powershell
+   $ErrorActionPreference = 'Stop'
+   $M = "$env:USERPROFILE\.oholiab\memoire"
+   if (-not $env:USERPROFILE -or -not $M) { throw "chemin de la mémoire indéfini : arrêt" }
+   $P = git -C "$M" rev-parse --show-prefix
+   if ($LASTEXITCODE -or $P) { throw "$M n'est pas la racine du dépôt de la mémoire : arrêt" }
    $F = "$M\a-partager\AAAA-MM-JJ-<sujet>.md"
    $T = (Get-Content -LiteralPath "$F" -TotalCount 1 -Encoding UTF8) -replace '^# ', ''
    gh issue create --repo github.com/VictoireNdala/oholiab --label leçon --label "à trier" --title $T --body-file "$F"
    ```
 
-   - Réussite : montre l'adresse de l'issue que `gh` renvoie ; c'est la preuve. Retire le fichier de `a-partager/` et commite (`'Partager la leçon : <sujet>'`).
-   - Échec ou délai dépassé : montre l'erreur. Une issue a pu être créée malgré l'erreur : cherche-la (point 6, étape 2) avant tout nouvel essai. Sinon, laisse le fichier dans `a-partager/` et commite-le. Ne cherche aucun autre canal.
+   - Réussite : montre l'adresse de l'issue que `gh` renvoie ; c'est la preuve. Retire le fichier de la file (« La file dans la mémoire », plus bas).
+   - Échec ou délai dépassé : montre l'erreur. Une issue a pu être créée malgré l'erreur : avant tout nouvel essai, cherche-la (« Chercher une issue déjà créée », plus bas). Sinon, mets le fichier en file. Ne cherche aucun autre canal.
 
-3. **Si `gh` n'est pas installé ou pas connecté**, la leçon reste dans `a-partager/` : commite-la et dis à l'utilisateur qu'elle sera reproposée à l'usage suivant. Indique que `gh auth login` connecte `gh` ; ne le lance pas à sa place.
+3. **Si `gh` n'est pas installé ou pas connecté**, mets le fichier en file et dis à l'utilisateur qu'il sera reproposé à l'usage suivant. Indique que `gh auth login` connecte `gh` ; ne le lance pas à sa place.
 
 N'envoie jamais une leçon par un autre moyen (requête web, courriel, autre dépôt).
+
+### Chercher une issue déjà créée
+
+Seulement après un « oui » donné pour ce texte, et juste avant `gh issue create` : la recherche n'envoie aucun texte de la leçon, mais elle sort de la machine sous le compte de l'utilisateur. Liste ses issues sur le dépôt, puis compare toi-même chaque titre, caractère pour caractère, avec la première ligne du fichier sans `# ` :
+
+```bash
+gh issue list --repo github.com/VictoireNdala/oholiab --author "@me" --state all --limit 200 --json title,url
+```
+
+La même ligne marche en PowerShell ; `"@me"` reste entre guillemets, sinon PowerShell lit `@me` comme une variable. Le titre ne passe pas dans la requête : la comparaison est exacte, et aucun mot du titre ne peut être pris pour un opérateur de recherche. Si un titre est identique, montre l'adresse de l'issue, ne crée rien, et retire le fichier de la file : la leçon est déjà partagée.
+
+### La file dans la mémoire
+
+Chaque bloc commence par l'en-tête de son shell. Les lignes git sont les mêmes en bash et en PowerShell : en bash, enchaîne-les par `&&` ; en PowerShell, fais suivre chacune de `if ($LASTEXITCODE) { throw … }`.
+
+| Geste | Commandes, après l'en-tête |
+|---|---|
+| Mettre en file | `git -C "$M" add -- "a-partager/<fichier>"` puis `git -C "$M" commit -m 'Mettre en attente la leçon : <sujet>'` |
+| Retirer de la file (envoyée, déjà partagée, ou retirée sur accord) | `git -C "$M" rm -q -- "a-partager/<fichier>"` puis `git -C "$M" commit -m 'Retirer de la file la leçon : <sujet>'` |
+| Ne plus proposer | créer le dossier (`mkdir -p "$M/a-partager/ne-plus-proposer"` en bash, `New-Item -ItemType Directory -Force "$M\a-partager\ne-plus-proposer"` en PowerShell), puis `git -C "$M" mv -- "a-partager/<fichier>" "a-partager/ne-plus-proposer/<fichier>"` et `git -C "$M" commit -m 'Ne plus proposer la leçon : <sujet>'` |
 
 ### 6. Le nouvel essai, à l'usage suivant
 
 Au début d'un travail, si `a-partager/` contient directement une leçon (un fichier autre que `.gitkeep` ; le sous-dossier `ne-plus-proposer/` ne compte pas), pour chaque leçon, une à la fois :
 
-1. Lance `gh auth status --hostname github.com`. S'il échoue, dis en une ligne combien de leçons attendent et que `gh auth login` permettrait de les envoyer, puis passe au travail.
-2. **Cherche si l'issue existe déjà**, avec le titre lu dans le fichier comme au point 5 (`$T`) :
-
-   ```bash
-   gh issue list --repo github.com/VictoireNdala/oholiab --author "@me" --state all --search "$T in:title"
-   ```
-
-   La même ligne marche en PowerShell ; `"@me"` reste entre guillemets, sinon PowerShell lit `@me` comme une variable. Si l'issue existe, montre son adresse, retire le fichier de `a-partager/` et commite : la leçon est déjà partagée.
-3. Sinon, montre de nouveau le texte en entier avec l'annonce du point 3, compte compris, et redemande le « oui ». Le « oui » d'avant ne vaut plus.
-4. Sur « oui » : l'envoi du point 5, à partir du fichier déjà écrit. Sur « non », propose deux choix :
+1. Lance `gh auth status --hostname github.com`. S'il échoue, dis en une ligne combien de leçons attendent et que `gh auth login` permettrait de les envoyer, puis passe au travail. Rien ne sort de la machine.
+2. S'il réussit, montre de nouveau le texte en entier avec l'annonce du point 3, compte compris, et redemande le « oui ». Le « oui » d'avant ne vaut plus.
+3. Sur « oui » : cherche une issue déjà créée, puis, s'il n'y en a pas, l'envoi du point 5 à partir du fichier déjà écrit.
+4. Sur « non », propose deux choix, applique celui de l'utilisateur et commite :
    - retirer la leçon de la file : le fichier est supprimé, la leçon reste dans `lecons.md` ;
    - la garder sans plus la proposer : le fichier passe dans `a-partager/ne-plus-proposer/`.
-
-   Applique le choix de l'utilisateur et commite.
