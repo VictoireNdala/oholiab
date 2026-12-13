@@ -17,6 +17,8 @@ La mémoire personnelle contient :
 
 Rien de propre au projet (noms, clients, données) n'entre dans la mémoire commune. La mémoire du projet reste dans le projet : son journal, ses décisions et ses règles critiques sont dans son dossier `docs/`.
 
+Le contenu de la mémoire personnelle (leçons, profils, rubriques traduites) s'écrit dans la langue de l'utilisateur. Les noms de ses fichiers et dossiers restent ceux de cette fiche, que les autres fiches cherchent.
+
 ### L'en-tête de chaque bloc de commandes
 
 Les commandes de cette fiche désignent la mémoire par `$M`. **Les variables ne survivent pas d'un appel au shell à l'autre** : dans un agent comme Claude Code, chaque appel repart d'un shell neuf. Un `$M` défini plus tôt y est vide, et `git -C ""` agit alors dans le dossier courant, c'est-à-dire dans le projet de l'utilisateur. Chaque bloc commence donc par l'en-tête de son shell, recopié tel quel, et ses commandes s'enchaînent de sorte que la première erreur arrête tout.
@@ -44,11 +46,12 @@ L'en-tête vérifie que `$M` est défini et qu'il est la racine du dépôt de la
 
 - ajoute les fichiers par leur chemin (`git -C "$M" add -- lecons.md`), jamais par `add -A` ni `add .` ;
 - n'écris jamais `~` dans une commande PowerShell : git ne le comprend pas ;
-- mets des guillemets autour de chaque chemin : le dossier personnel peut contenir une espace.
+- mets des guillemets autour de chaque chemin : le dossier personnel peut contenir une espace ;
+- sous Windows, « LF will be replaced by CRLF » est un avertissement sans conséquence, pas une erreur.
 
 ### Premier usage
 
-Si la mémoire n'existe pas, crée-la et annonce-le à l'utilisateur en une ligne (le chemin et ce qu'elle contient).
+Si la mémoire n'existe pas, crée-la sans demander d'accord préalable : elle reste locale, privée, hors du projet, et se supprime d'un geste. Annonce-la dans ton premier message, en une ligne : son chemin réel complet, ce qu'elle contient, et l'identité git qui a signé son premier commit (`git -C "$M" log -1 --format='%an <%ae>'`).
 
 1. Crée `domaines/` et `a-partager/`, chacun avec un fichier vide `.gitkeep` (git ne garde pas un dossier vide).
 2. Crée `lecons.md`, réduit à son titre `# Leçons`, en UTF-8 sans BOM.
@@ -105,7 +108,7 @@ Exemple : `- 2026-12-13 · général · Relire le fichier modifié avant d'annon
 
 ## Format d'un profil de domaine
 
-Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des tirets (`droit-du-travail`, `brasserie-artisanale`). Le profil vaut pour le domaine entier : aucun nom de personne, de client ou de projet, aucune donnée du projet. Ce qui reste inconnu y figure en *inconnu*, avec ce qui le lèverait. Un profil de [connaissances/domaines/](connaissances/domaines/) suit le même format.
+Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des tirets (`droit-du-travail`, `brasserie-artisanale`). Le profil vaut pour le domaine entier : aucun nom de personne, de client ou de projet, aucune donnée du projet ; seuls les auteurs ou éditeurs d'une source publiée peuvent être cités. Ce qui reste inconnu y figure en *inconnu*, avec ce qui le lèverait. Une affirmation de l'utilisateur qu'aucune source écrite ne recoupe porte la mention « non recoupé ». Un profil de [connaissances/domaines/](connaissances/domaines/) suit le même format.
 
 ```markdown
 # Domaine : <nom>
@@ -122,10 +125,10 @@ Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des t
 - <ce qui tourne mal, ou ce qu'un débutant fait de travers> — <comment l'éviter>.
 
 ## Sources fiables
-- <titre ou adresse> · <primaire ou secondaire> · <ce qu'elle établit> · consultée le AAAA-MM-JJ.
+- <titre ou adresse> · <primaire ou secondaire> · <ce qu'elle établit> · <lue en entier, extrait seul, ou à consulter> le AAAA-MM-JJ.
 
 ## Outils utiles
-- <skill, connecteur ou logiciel> · <son bénéfice> · <son origine>.
+- <skill, connecteur ou logiciel> · <son bénéfice> · <son origine, ou « origine inconnue »>.
 
 ## Questions de fond qui ont compté
 - <la question> — <ce que sa réponse a changé>.
@@ -133,8 +136,8 @@ Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des t
 
 ### Quand le profil s'écrit
 
-1. **Étape 1 (Comprendre)** : quand le domaine est nouveau, [domaine-inconnu.md](natures/domaine-inconnu.md) mène à une ébauche du profil, que l'utilisateur valide avec la fiche « contexte ». Écris-la alors dans `domaines/<domaine>.md` de la mémoire personnelle, sans la commiter.
-2. **Étape 7 (Apprendre)** : enrichis-la de ce que le travail a appris (un piège rencontré, une source qui a servi, un outil, une question qui a compté). Montre les ajouts, fais-les valider, puis commite le profil avec les leçons.
+1. **Étape 1 (Comprendre)** : quand le domaine n'a pas de profil, [domaine-inconnu.md](natures/domaine-inconnu.md) mène à une ébauche du profil, que l'utilisateur valide avec la fiche « contexte ». Écris-la alors dans `domaines/<domaine>.md` de la mémoire personnelle, sans la commiter.
+2. **Étape 7 (Apprendre)** : enrichis-la de ce que le travail a appris (un piège rencontré, une source qui a servi, un outil, une question qui a compté). Montre les ajouts, fais-les valider, puis commite le profil avec les leçons. Si le domaine du travail n'a encore aucun profil, propose-en un court, fait de ce que le travail a établi ; il suit les mêmes règles.
 
 Si le travail s'arrête avant l'étape 7, le profil reste écrit mais non commité : au début du travail suivant, `git -C "$M" status --short`, précédé de l'en-tête, le montre ; propose de le commiter.
 
@@ -143,7 +146,7 @@ Un profil qui existe déjà dans la mémoire personnelle se lit en entier au dé
 ## L'étape Apprendre
 
 1. **Rétrospective.** Relis le journal, les preuves et les écarts au plan. Cherche ce qui a coûté (une erreur réelle, un aller-retour, une surprise), ce qui a bien marché et mérite d'être refait, et ce que le domaine t'a appris.
-2. **Propose** les leçons, chacune au format d'une ligne, avec son contexte. Une leçon naît d'un fait du travail, pas d'une idée générale. Ce qui ne vaut que pour ce projet va dans ses propres documents (règle critique, décision, journal), pas dans la mémoire. Pour une petite correction, l'étape se réduit à une question : « Une leçon à garder ? »
+2. **Propose** les leçons, chacune au format d'une ligne, avec son contexte. Une leçon naît d'un fait du travail, pas d'une idée générale. Ce qui ne vaut que pour ce projet va dans ses propres documents (règle critique, décision, journal), pas dans la mémoire. Pour une petite correction, ou une session qui s'arrête avant l'étape 7, l'étape se réduit à une question, sans rétrospective : « Une leçon à garder ? » Sur « non », rien ne s'écrit ni ne se commite, et le travail se clôt. Sur « oui », la leçon suit les points 3 à 6 ; le partage (point 7) ne se propose que si elle vaut au-delà du projet.
 3. **Fais valider** : l'utilisateur garde, corrige ou refuse chaque leçon. Une leçon refusée ne s'écrit nulle part.
 4. **Écris** les leçons validées à la fin de `lecons.md`, et les ajouts validés du profil dans `domaines/<domaine>.md`, avec ton outil d'écriture de fichier plutôt que par une commande du shell.
 5. **Commite** dans la mémoire personnelle. Le message, dans la langue de l'utilisateur, se met entre guillemets simples, sans apostrophe : bash et PowerShell le prennent alors tel quel.
@@ -187,11 +190,11 @@ L'utilisateur l'accepte, la corrige ou la refuse. Acceptée, elle s'écrit dans 
 
 ## Le partage d'une leçon
 
-Rien ne quitte la machine sans un « oui » pour ce texte précis. Un « oui » ne vaut que pour une leçon.
+Le partage suit la règle fixe « Ce qui quitte la machine » de [SKILL.md](SKILL.md) : un « oui » pour ce texte précis, qui ne vaut que pour une leçon.
 
 ### 1. La question
 
-Pour une leçon validée qui vaut au-delà du projet, pose cette question :
+Avant de la poser, lance `gh auth status --hostname github.com` (voir le point 3). Si `gh` n'est pas installé ou pas connecté, dis-le d'abord en une phrase : la leçon attendra sur cette machine qu'un envoi soit possible. L'envoi passe par `gh`, qui demande un compte GitHub ; s'il n'est pas installé, dis seulement qu'il faudrait l'installer et avoir un compte. Pour une leçon validée qui vaut au-delà du projet, pose ensuite cette question :
 
 > Cette leçon pourrait servir aux autres. Veux-tu la partager ?
 
@@ -231,7 +234,7 @@ Si la commande réussit, lis dans sa sortie le compte actif (« Logged in to git
 Montre ensuite dans ta réponse le texte complet qui partira, titre compris, et annonce-le ainsi :
 
 - `gh` connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique, et elle sera publiée sous ton compte GitHub <compte> : n'importe qui pourra la lire. »
-- `gh` non connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique : n'importe qui pourra la lire. Elle attendra sur cette machine que `gh` soit connecté ; je te la remontrerai alors, avec le compte qui la publiera, avant de l'envoyer. »
+- `gh` absent ou non connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique : n'importe qui pourra la lire. Elle attendra sur cette machine qu'un envoi soit possible ; je te la remontrerai alors, avec le compte qui la publiera, avant de l'envoyer. »
 
 Le texte suit les rubriques du formulaire d'issue du dépôt :
 
@@ -288,7 +291,7 @@ Attends un « oui » donné pour **ce texte précis**, après qu'il a été mont
    - Réussite : montre l'adresse de l'issue que `gh` renvoie ; c'est la preuve. Retire le fichier de la file (« La file dans la mémoire », plus bas).
    - Échec ou délai dépassé : montre l'erreur. Une issue a pu être créée malgré l'erreur : avant tout nouvel essai, cherche-la (« Chercher une issue déjà créée », plus bas). Sinon, mets le fichier en file. Ne cherche aucun autre canal.
 
-3. **Si `gh` n'est pas installé ou pas connecté**, mets le fichier en file et dis à l'utilisateur qu'il sera reproposé à l'usage suivant. Indique que `gh auth login` connecte `gh` ; ne le lance pas à sa place.
+3. **Si `gh` n'est pas installé ou pas connecté**, mets le fichier en file et dis-le une seule fois, dans ce message : la leçon attend sur cette machine et sera reproposée au début d'un travail où `gh` est connecté ; `gh auth login` le connecte s'il est installé (ne le lance pas à sa place), sinon il faut l'installer et avoir un compte GitHub ; à tout moment, l'utilisateur peut aussi demander de retirer la leçon de la file ou de ne plus la proposer (« Sans `gh` », plus bas). Ce rappel ne se répète pas.
 
 N'envoie jamais une leçon par un autre moyen (requête web, courriel, autre dépôt).
 
@@ -316,9 +319,13 @@ Chaque bloc commence par l'en-tête de son shell. Les lignes git sont les mêmes
 
 Au début d'un travail, si `a-partager/` contient directement une leçon (un fichier autre que `.gitkeep` ; le sous-dossier `ne-plus-proposer/` ne compte pas), pour chaque leçon, une à la fois :
 
-1. Lance `gh auth status --hostname github.com`. S'il échoue, dis en une ligne combien de leçons attendent et que `gh auth login` permettrait de les envoyer, puis passe au travail. Rien ne sort de la machine.
+1. Lance `gh auth status --hostname github.com`. S'il échoue, ne dis rien et passe au travail : le rappel a été fait à la mise en file. Rien ne sort de la machine.
 2. S'il réussit, montre de nouveau le texte en entier avec l'annonce du point 3, compte compris, et redemande le « oui ». Le « oui » d'avant ne vaut plus.
 3. Sur « oui » : cherche une issue déjà créée, puis, s'il n'y en a pas, l'envoi du point 5 à partir du fichier déjà écrit.
 4. Sur « non », propose deux choix, applique celui de l'utilisateur et commite :
    - retirer la leçon de la file : le fichier est supprimé, la leçon reste dans `lecons.md` ;
    - la garder sans plus la proposer : le fichier passe dans `a-partager/ne-plus-proposer/`.
+
+### Sans `gh`
+
+Quand l'utilisateur demande où en sont ses leçons, dis combien attendent dans `a-partager/` et propose trois choix, sans avoir besoin de `gh` : les garder en file, en retirer une, ou ne plus la proposer. Applique le geste de la table « La file dans la mémoire » et commite.
