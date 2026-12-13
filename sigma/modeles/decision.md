@@ -2,7 +2,7 @@ Rôle : consigner un choix structurant et ses raisons, pour ne pas le rediscuter
 
 # {NNNN} : {titre court du choix}
 
-<!-- Consigne, à retirer : un fichier par choix, `docs/decisions/NNNN-titre-court.md`, numéro croissant. Une décision acceptée n'est jamais réécrite : une nouvelle décision la remplace et le dit. -->
+<!-- Consigne, à retirer : un fichier par choix, `docs/decisions/NNNN-titre-court.md`, numéro croissant. Une décision acceptée n'est jamais réécrite : une nouvelle décision la remplace et le dit. Un emplacement à alternatives se remplace en entier. -->
 
 - Statut : {proposée | acceptée | remplacée par NNNN | abandonnée}
 - Date : {date}

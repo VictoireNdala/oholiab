@@ -2,7 +2,7 @@ Rôle : répartir les trois rôles, les outils et les niveaux de modèle de ce p
 
 # Rôles et outils : {nom du projet}
 
-Tout travail passe par trois rôles, dans cet ordre. Chacun finit sur un livrable ; le suivant ne commence qu'à partir de ce livrable validé. Une petite correction peut sauter l'Architecte, jamais le Contrôleur.
+Tout travail passe par trois rôles, dans cet ordre. Chacun finit sur un livrable ; le suivant ne commence qu'à partir de ce livrable validé. Une petite correction réduit l'Architecte à un plan d'une ou deux lignes, validé par {nom} ; elle ne saute jamais le Contrôleur.
 
 ## Rôles
 

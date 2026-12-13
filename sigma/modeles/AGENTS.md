@@ -4,7 +4,7 @@ Rôle : point d'entrée des agents, qui dit quoi lire avant d'agir.
 
 {Le projet en une phrase.} Responsable et seul décideur : {nom}. Tout se rédige en {langue} : {documents, commits, interface, selon le projet}.
 
-<!-- Consigne, à retirer : remplace chaque emplacement entre accolades et retire les lignes qui ne s'appliquent pas. Un document créé reçoit un lien ; un document qui naîtra plus tard reste en texte, sans lien, avec le moment de le lire. Un document qui existe déjà ailleurs est cité à son emplacement réel. -->
+<!-- Consigne, à retirer : remplace chaque emplacement entre accolades et retire les lignes qui ne s'appliquent pas. Un document créé reçoit un lien ; un document qui naîtra plus tard reste en texte, sans lien, avec le moment de le lire. Un document qui existe déjà ailleurs est cité à son emplacement réel. Un emplacement qui contient des alternatives ou d'autres emplacements se remplace en entier par ce qu'on choisit. -->
 
 ## Avant toute modification
 

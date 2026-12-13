@@ -2,7 +2,7 @@ Rôle : fixer, avant tout travail, ce que le projet doit faire et par quelle app
 
 # Conception : {sujet}
 
-<!-- Consigne, à retirer : un fichier daté dans `docs/conception/AAAA-MM-JJ-sujet.md`. Petit projet : une page, sections courtes. Garde les approches écartées avec la raison de l'écart. -->
+<!-- Consigne, à retirer : un fichier daté dans `docs/conception/AAAA-MM-JJ-sujet.md`. Petit projet : une page, sections courtes. Garde les approches écartées avec la raison de l'écart. Un emplacement à alternatives se remplace en entier. -->
 
 - Statut : {à valider | validée par {nom} le {date}}
 - Date : {date}

@@ -69,7 +69,7 @@ Un constat qui peut se reproduire (erreur de méthode, famille de bugs, oubli r�
 1. **Groupe les constats en phases** : une phase corrige des constats qui se tiennent (même cause, même zone, dépendance).
 2. **Ordonne par gravité décroissante**, en respectant les dépendances. Les phases qui corrigent la gravité maximale, et celles dont elles dépendent, sont **bloquantes**.
 3. **Donne à chaque phase** les numéros de constats qu'elle couvre et sa condition de sortie : la preuve de chacun, relancée, montre le constat corrigé.
-4. **Pose le blocage** : une ligne « Nouveau travail » suit la dernière phase bloquante. Tant que cette phase n'est pas close, aucun module ni aucune fonction nouvelle n'entre. L'utilisateur peut lever ce blocage ; il le fait explicitement, pour un travail précis, et tu le consignes dans le journal.
+4. **Pose le blocage** : une ligne « Nouveau travail » suit la dernière phase bloquante. Tant que cette phase n'est pas close, aucun ajout nouveau (fonction, chantier, collecte, engagement…) n'entre. Sans constat de gravité maximale, il n'y a pas de phase bloquante : ne pose pas cette ligne. L'utilisateur peut lever ce blocage ; il le fait explicitement, pour un travail précis, et tu le consignes dans le journal.
 
 Écris `docs/feuille-de-route.md` d'après [feuille-de-route.md](../modeles/feuille-de-route.md).
 

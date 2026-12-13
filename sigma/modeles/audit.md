@@ -2,7 +2,7 @@ Rôle : état daté d'un projet existant, lu dans le réel, en constats classés
 
 # Audit de {nom du projet} du {date}
 
-<!-- Consigne, à retirer : un fichier daté dans `docs/audits/AAAA-MM-JJ-audit.md`. L'audit ne modifie rien. Aucun secret : les noms des variables, jamais leurs valeurs. Une zone sans constat reçoit « examinée, rien à signaler » et ce qui a été regardé. -->
+<!-- Consigne, à retirer : un fichier daté dans `docs/audits/AAAA-MM-JJ-audit.md`. L'audit ne modifie rien. Aucun secret : les noms des variables, jamais leurs valeurs. Une zone sans constat reçoit « examinée, rien à signaler » et ce qui a été regardé. Hors logiciel, lis « Code et structure » comme l'organisation du travail et « Données » comme les pièces, chiffres et contacts. Un emplacement à alternatives se remplace en entier. -->
 
 ## Périmètre
 
@@ -44,7 +44,7 @@ Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour cha
 - Preuve : {ce qu'une autre personne peut relancer ou rouvrir : commande et sortie, fichier et ligne, requête et résultat, capture}
 - Effet : {ce que ça casse, chez qui}
 - Correction suggérée : {…}
-- Règle : {numéro dans `docs/conventions/regles-critiques.md`, ou « pas de règle : raison » ; obligatoire pour la gravité A}
+- Règle : {numéro dans `docs/conventions/regles-critiques.md`, ou « pas de règle : raison » ; obligatoire pour la gravité A ; rempli au temps 3}
 
 ### {B1} : {titre du constat}
 
