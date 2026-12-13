@@ -11,7 +11,7 @@ Méthode de travail en trois rôles, applicable à tout projet. Elle fixe le cad
 
 Elles valent pour toute nature de projet et toute taille de travail.
 
-- **Plan validé** : tout travail part d'un plan que l'utilisateur a validé.
+- **Plan validé** : tout travail part d'un plan que l'utilisateur a validé, même une petite correction (son plan tient en une ou deux lignes : voir la règle de proportion).
 - **Preuve** : annonce « fait » avec la preuve, tirée du réel (une commande lancée, une requête, une capture, un fichier relu), jamais de la mémoire ni de l'intention.
 - **Accord explicite** : toute opération irréversible (suppression, renommage de données, purge d'historique, écrasement, envoi) attend un accord donné pour cette opération précise.
 - **Rien ne quitte la machine** sans un « oui » pour ce texte précis. Un « oui » vaut pour une seule leçon.
@@ -30,10 +30,10 @@ Ouvre [modeles/roles-et-outils.md](modeles/roles-et-outils.md) quand tu réparti
 
 ## Au début de chaque travail
 
-1. **Lis les deux mémoires** : le profil du domaine et les leçons pertinentes dans la mémoire personnelle `~/.oholiab/memoire/` (Windows : `%USERPROFILE%\.oholiab\memoire\`), puis dans la connaissance commune [connaissances/lecons.md](connaissances/lecons.md).
-2. **Premier usage** : si `~/.oholiab/memoire/` n'existe pas, ouvre [apprendre.md](apprendre.md) ; il la crée et y initialise un dépôt git local.
+1. **Premier usage** : si `~/.oholiab/memoire/` n'existe pas (Windows : `%USERPROFILE%\.oholiab\memoire\`), ouvre [apprendre.md](apprendre.md) : sa procédure crée le dossier et y initialise un dépôt git local.
+2. **Lis les deux mémoires en entier**, avant la première question : la mémoire personnelle (`lecons.md` et `domaines/` sous `~/.oholiab/memoire/`) et la connaissance commune ([connaissances/lecons.md](connaissances/lecons.md) et [connaissances/domaines/](connaissances/domaines/), où se trouve le profil du domaine). Retiens le profil du domaine et les leçons qui s'appliquent.
 3. **Évalue la taille** du travail et dis-la à l'utilisateur, qui peut la corriger. Règle de proportion :
-   - petite correction : saute Concevoir et Planifier, jamais Contrôler ;
+   - petite correction : Comprendre se limite à relire ce qu'elle touche ; Concevoir est sauté ; Cadrer est sauté si le projet est déjà cadré ; Planifier se réduit à un plan d'une ou deux lignes, dit à l'utilisateur et validé par lui ; Apprendre se réduit à « une leçon à garder ? » ; Contrôler ne se saute jamais ;
    - petit projet : conception et plan tiennent chacun sur une page ;
    - grand projet : les sept étapes en entier.
 
@@ -41,17 +41,21 @@ Ouvre [modeles/roles-et-outils.md](modeles/roles-et-outils.md) quand tu réparti
 
 Chaque étape se termine par un **livrable**. L'étape suivante n'en part qu'une fois ce livrable validé par l'utilisateur.
 
+Deux parcours détaillent les étapes ; le point de départ désigne le bon :
+
+- Ouvre [parcours/nouveau-projet.md](parcours/nouveau-projet.md) quand le projet part de zéro : il détaille les étapes 1 à 4.
+- Ouvre [parcours/projet-existant.md](parcours/projet-existant.md) quand le projet existe déjà : il remplace l'étape 1. Son livrable devient l'audit daté et la feuille de route de remédiation, validés. L'étape 2 ajoute alors le squelette sans rien casser (chaque déplacement dans son propre commit).
+
 ### 1. Comprendre
 
 Cerne la nature, l'enjeu, la portée, et ce qui ferait échouer le projet même s'il « marche ». Pose les questions de fond une à une, en disant ce que la réponse changerait. Fais une recherche quand le sujet l'exige.
 
-*Livrable : la fiche « contexte » (`docs/contexte/`), validée.*
+*Livrable : la fiche « contexte », validée. Écris-la dans `docs/contexte/` du dossier du projet : l'étape 1 crée ce seul dossier, l'étape 2 y ajoute le reste du squelette.*
 
 - Ouvre [natures/logiciel.md](natures/logiciel.md) quand le projet produit un logiciel (SaaS, système, bibliothèque, mobile, embarqué).
 - Ouvre [natures/recherche.md](natures/recherche.md) quand le projet répond à une question par une enquête ou une expérience.
 - Ouvre [natures/hors-informatique.md](natures/hors-informatique.md) quand le projet est un événement, une entreprise, un écrit, une formation.
-- Ouvre [natures/domaine-inconnu.md](natures/domaine-inconnu.md) quand le domaine est nouveau pour toi et qu'aucun profil n'existe dans les mémoires.
-- Ouvre [parcours/projet-existant.md](parcours/projet-existant.md) quand le projet existe déjà : inventaire et audit prennent la place de cette étape.
+- Ouvre [natures/domaine-inconnu.md](natures/domaine-inconnu.md) quand le domaine est nouveau pour toi et qu'aucun profil n'existe ni dans la mémoire personnelle ni dans `connaissances/domaines/`.
 
 ### 2. Cadrer
 
@@ -59,7 +63,6 @@ Choisis l'hébergement (dépôt personnel par défaut, autres options présenté
 
 *Livrable : le dépôt ou le dossier en place, avec `AGENTS.md` en point d'entrée.*
 
-- Ouvre [parcours/nouveau-projet.md](parcours/nouveau-projet.md) quand le projet part de zéro : il détaille les étapes 1 à 4.
 - Ouvre [outils.md](outils.md) quand tu inventories les skills et connecteurs de la session ou que tu choisis un niveau de modèle.
 - Ouvre [modeles/AGENTS.md](modeles/AGENTS.md) quand tu crées le point d'entrée des agents ; [modeles/CLAUDE.md](modeles/CLAUDE.md) pour son pendant Claude Code.
 
