@@ -30,7 +30,7 @@ Comment {faire X} sous {les contraintes Y} sans {provoquer l'anti-objectif Z} ?
 | {A} | {…} | {…} | {…} | {…} | {…} |
 | {B} | {…} | {…} | {…} | {…} | {…} |
 
-**Retenue : {approche}**, choisie par {nom} le {date}, parce que {raison}. **Écartées** : {approche} parce que {raison}.
+**Retenue : {approche}**, choisie par {qui décide} le {date}, parce que {raison}. **Écartées** : {approche} parce que {raison}.
 
 ## 5. Conception
 

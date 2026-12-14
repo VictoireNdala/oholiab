@@ -36,6 +36,6 @@ Le niveau suit le prix d'une erreur et le jugement requis, pas la phase. Après 
 
 | Niveau | Tâches de ce projet |
 |---|---|
-| Le plus capable | Comprendre, concevoir, trancher, relecture finale, et {les tâches de ce projet que la table des niveaux de outils.md, dans Oholiab, réserve au plus capable}. |
+| Le plus capable | Comprendre, concevoir, trancher, relecture finale, et {les tâches de ce projet qui touchent à la sécurité, aux droits, à l'argent, aux données personnelles ou à une opération irréversible, d'après la table des niveaux d'Oholiab}. |
 | Intermédiaire | Construire d'après un plan clair, relire une tâche, rédiger : {tâches}. |
 | Rapide | Chercher un fichier, extraire, mettre en forme : {tâches}. |

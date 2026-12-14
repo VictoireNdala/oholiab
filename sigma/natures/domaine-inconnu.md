@@ -56,7 +56,7 @@ L'outil qui accélère la méthode :
 
 ## 4. Ranger les sources
 
-Range les résultats dans `docs/sources/` du dossier du projet, que la recherche crée (l'emplacement du projet est déjà décidé : SKILL.md, étape 1). Un fichier par recherche, nommé `AAAA-MM-JJ-<sujet>.md`. Pour chaque source : son titre ou son adresse, la date de consultation, ce qu'elle établit, son niveau (primaire ou secondaire), sa lecture (« lu en entier » ou « extrait »). Le fichier qu'un outil de l'étape 3 a déjà écrit va là. Une affirmation sans source se range en fin de fichier, sous « À vérifier », hors des conclusions.
+Range les résultats dans `docs/sources/` du dossier du projet, que la recherche crée (l'emplacement du projet est déjà décidé : SKILL.md, étape 1). Un fichier par recherche, nommé `AAAA-MM-JJ-<sujet>.md`. Pour chaque source : son titre ou son adresse, la date de consultation, ce qu'elle établit, son niveau (primaire ou secondaire), sa lecture (« lue en entier » ou « extrait »). Le fichier qu'un outil de l'étape 3 a déjà écrit va là. Une affirmation sans source se range en fin de fichier, sous « À vérifier », hors des conclusions.
 
 **Fin de l'étape** : chaque conclusion de l'étape 3 cite une source présente dans `docs/sources/`.
 

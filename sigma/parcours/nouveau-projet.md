@@ -2,13 +2,13 @@
 
 Cette fiche détaille les étapes 1 à 4 d'un projet qui part de zéro. [SKILL.md](../SKILL.md) porte les règles fixes, la règle de proportion et les étapes 5 à 7 ; elles s'appliquent ici sans être répétées. La taille, évaluée au début du travail (SKILL.md, « Au début de chaque travail », point 3), règle la profondeur de chaque étape.
 
-Si un dossier de travail existe déjà (code, documents, données à auditer), ouvre plutôt [projet-existant.md](projet-existant.md). Un engagement déjà pris (salle réservée, contrat signé, acompte versé) n'est pas un dossier de travail : il entre au registre des engagements, avec sa date et son accord. Quand le projet n'a pas de code ou que l'utilisateur n'est pas technique, [hors-informatique.md](../natures/hors-informatique.md) l'emporte sur cette fiche là où elles diffèrent.
+Si un dossier de travail existe déjà (code, documents, données à auditer), ouvre plutôt [projet-existant.md](projet-existant.md). Un engagement déjà pris (salle réservée, contrat signé, acompte versé) n'est pas un dossier de travail : il va au registre des engagements du squelette. Quand le projet n'a pas de code ou que l'utilisateur n'est pas technique, [hors-informatique.md](../natures/hors-informatique.md) l'emporte sur cette fiche là où elles diffèrent.
 
 Chaque étape finit sur une **fin de l'étape** : la condition à vérifier avant de demander la validation du livrable. Tant qu'elle n'est pas remplie, l'étape continue.
 
 ## Étape 1 : Comprendre
 
-**L'emplacement d'abord.** Avant toute écriture sur le disque, `docs/sources/` compris, demande où vivra le projet : un dossier existant, un dossier à créer, un espace partagé. Propose l'emplacement qui convient à l'utilisateur ; git ne s'impose pas ici, l'hébergement se choisit à l'étape 2.
+**L'emplacement d'abord.** Avant toute écriture dans le projet, `docs/sources/` compris, demande où vivra le projet : un dossier existant, un dossier à créer, un espace partagé. Propose l'emplacement qui convient à l'utilisateur ; git ne s'impose pas ici, l'hébergement se choisit à l'étape 2.
 
 Pose les questions de fond **une par message**. Avant chacune, dis en une phrase ce que la réponse changerait. Après la réponse, reformule-la en une ligne et passe à la suivante. Un « je ne sais pas » se note *inconnu*, avec ce qui permettrait de le lever (une personne, une recherche). Le nombre de questions et leur regroupement suivent la règle de proportion de SKILL.md.
 
@@ -54,7 +54,7 @@ Les tarifs changent. Avant de citer un montant, lis la page de tarifs de l'hébe
 
 Tout hébergement distant, dépôt ou espace partagé, reçoit du contenu du projet : demande un « oui » pour ce nom, ce propriétaire et cette visibilité. Un dossier ou un dépôt local n'en demande pas.
 
-**Créer le dépôt distant**, une fois le squelette commité et le « oui » donné : avec `gh` connecté, `gh repo create <compte>/<nom> --private --source . --remote origin` (ou `--public`), puis `git push -u origin main`. Sans `gh`, l'utilisateur crée le dépôt vide sur le site de l'hébergeur, puis `git remote add origin <adresse>` et le même push. Tant que le dépôt distant n'existe pas, `AGENTS.md` décrit le dépôt comme local.
+**Créer le dépôt distant**, une fois le squelette commité et le « oui » donné : l'utilisateur crée le dépôt vide sur le site de l'hébergeur, puis `git remote add origin <adresse>` et `git push -u origin main`. Avec `gh` connecté, une commande fait les deux premiers gestes : `gh repo create <compte>/<nom> --private --source . --remote origin` (ou `--public`), suivie du même push. Tant que le dépôt distant n'existe pas, `AGENTS.md` décrit le dépôt comme local.
 
 Pour un dépôt, inscris dans `AGENTS.md` la façon de travailler (la ligne « Versions » du modèle en donne les variantes, distant ou local). Les secrets restent hors du dépôt : dans un fichier d'environnement ignoré par git, jamais commité.
 
@@ -70,7 +70,7 @@ Crée les documents ci-dessous. Chacun a un rôle et un seul. Pars du modèle in
 | `docs/contexte/` | Le projet et son glossaire. | Aucun. | Fait à l'étape 1. |
 | `docs/conventions/roles-et-outils.md` | Rôles, outils, niveaux de modèle. | [roles-et-outils.md](../modeles/roles-et-outils.md) | Au cadrage. |
 | `docs/conventions/regles-critiques.md` | Règles nées d'erreurs réelles. | [regles-critiques.md](../modeles/regles-critiques.md) | À la première règle (voir le modèle pour ce qui la fait naître). |
-| `docs/suivi/registre-engagements.md` | Chaque engagement (dépense, contrat, envoi) et l'accord qui l'autorise. | [registre-engagements.md](../modeles/registre-engagements.md) | Au cadrage, quand de l'argent ou un engagement envers un tiers est en jeu, y compris un engagement déjà pris. |
+| `docs/suivi/registre-engagements.md` | Chaque engagement (dépense, contrat, envoi) et l'accord qui l'autorise. | [registre-engagements.md](../modeles/registre-engagements.md) | Au cadrage, quand le projet lui-même dépense ou s'engage envers un tiers (l'argent qu'un logiciel traite ne compte pas), y compris un engagement déjà pris. |
 | `docs/suivi/budget.md` | Le budget : prévu, engagé, payé, reste. | [budget.md](../modeles/budget.md) | Au cadrage, quand le projet a un budget. |
 | `docs/decisions/` | Un fichier par choix structurant. | [decision.md](../modeles/decision.md) | Au premier choix structurant. |
 | `docs/conception/` | Conceptions validées avant tout travail. | [conception.md](../modeles/conception.md) | À l'étape 3. |

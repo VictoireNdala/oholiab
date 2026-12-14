@@ -6,7 +6,7 @@ Rôle : découper une conception validée en tâches que l'on peut contrôler un
 
 **But :** {une phrase}.
 **Conception :** `docs/conception/{fichier}`, validée le {date}.
-**Statut :** {à valider | validé par {nom} le {date}}
+**Statut :** {à valider | validé par {qui décide} le {date}}
 
 ## Contraintes globales
 
