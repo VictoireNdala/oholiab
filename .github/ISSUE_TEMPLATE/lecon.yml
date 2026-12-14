@@ -1,0 +1,42 @@
+name: Leçon
+description: Partager une leçon générale, sans nom ni donnée, pour qu'elle serve aux autres utilisateurs d'Oholiab.
+title: "Leçon : "
+labels: ["leçon", "à trier"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cette leçon deviendra **publique** : n'importe qui pourra la lire, sous ton compte GitHub.
+
+        Écris-la en **version générale**. Aucun nom de projet, de produit, d'entreprise, de personne ou de client, aucune adresse (courriel, téléphone, postale, IP), aucun lien ni chemin de fichier, aucun secret (clé, jeton, mot de passe), aucun chiffre ni extrait propre à ton projet. Un détail assez rare pour faire reconnaître quelqu'un se retire aussi.
+
+        D'ordinaire, c'est ton agent qui prépare et envoie ce texte, après ton « oui ». Ce formulaire sert à le faire à la main. Le titre commence par « Leçon : » et se termine par la leçon en quelques mots.
+  - type: textarea
+    id: lecon
+    attributes:
+      label: Leçon générale
+      description: Ce qu'il faut faire ou éviter, en une ou deux phrases.
+    validations:
+      required: true
+  - type: input
+    id: domaine
+    attributes:
+      label: Domaine
+      description: Le domaine que la leçon concerne, assez large pour ne désigner personne. Écris « général » si elle vaut pour tout projet.
+      placeholder: général
+    validations:
+      required: true
+  - type: textarea
+    id: contexte
+    attributes:
+      label: Contexte (sans données)
+      description: Ce qui l'a fait naître (l'erreur, la surprise, ce qui a coûté), en version générale.
+    validations:
+      required: true
+  - type: textarea
+    id: texte-origine
+    attributes:
+      label: Texte d'origine
+      description: Si tu travailles dans une autre langue que le français, ta version générale dans cette langue. Sinon, écris « sans objet ».
+    validations:
+      required: false
