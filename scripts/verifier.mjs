@@ -10,7 +10,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SKILL = 'sigma/SKILL.md';
-const MODELES = ['AGENTS', 'CLAUDE', 'regles-critiques', 'roles-et-outils', 'decision', 'conception', 'plan', 'feuille-de-route', 'journal', 'audit'];
+const MODELES = ['AGENTS', 'CLAUDE', 'regles-critiques', 'roles-et-outils', 'decision', 'conception', 'plan', 'feuille-de-route', 'journal', 'audit', 'registre-engagements', 'budget'];
 const FICHES = [
   'sigma/parcours/nouveau-projet.md',
   'sigma/parcours/projet-existant.md',

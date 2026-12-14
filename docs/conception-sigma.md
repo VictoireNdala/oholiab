@@ -209,7 +209,7 @@ Le dépôt Oholiab contient un modèle d'issue « leçon », des étiquettes (`l
 
 - **Essais sur quatre projets fictifs** *(décision de l'Architecte : dans un dossier temporaire, un agent joue l'utilisateur ; l'essai de reprise sur Cohanim se fait en lecture seule, il produit un audit et une proposition de squelette sans rien modifier)* (un SaaS, un outil en Rust, une recherche en histoire, l'organisation d'un événement) et **une reprise** (Cohanim) : chaque essai produit un squelette cohérent avec sa nature, des questions de fond pertinentes, et aucun choix propre à Cohanim n'est recopié.
 - **Apprentissage** : après un essai sur un domaine nouveau, un profil et des leçons existent, validés, commités.
-- **Partage** : une leçon validée crée une issue quand `gh` est connecté, et attend sinon ; rien ne part sans validation.
+- **Partage** : une leçon validée crée une issue quand `gh` est connecté, et attend sinon ; rien ne part sans validation. Seule exception (décision de Victoire, 14 décembre 2026) : une recherche ou une lecture web générique, qui ne contient ni nom, ni donnée, ni texte du projet ou de l'utilisateur, part sans « oui » ; tout le reste demande le « oui » pour ce texte précis.
 - **Longueur** : `SKILL.md` tient en moins de 200 lignes ; chaque fiche est ouverte seulement quand son cas se présente.
 
 ## 7. Ce qui reste au constructeur

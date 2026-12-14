@@ -17,7 +17,7 @@
 - Les modèles d'IA sont désignés par **niveau** (« le plus capable », « intermédiaire », « rapide »). Un nom n'apparaît que dans la colonne « exemple au 13 décembre 2026 » de `outils.md` (§3, §5.7).
 - Aucun outil obligatoire : `gh`, CodeGraph et floorplan servent s'ils sont présents et sont proposés sinon. Chaque fiche décrit d'abord la méthode, puis l'outil qui l'accélère (§3, §5.12).
 - Aucun choix technique d'un projet d'origine n'apparaît comme une règle (PostgreSQL, RLS, Node, Express, église, `eglise_id`). **Le mot « Cohanim » n'apparaît nulle part** dans `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/maintenir.md` : décision de Victoire, 13 décembre 2026. La méthode se présente seule, sans projet d'origine nommé.
-- Rien ne quitte la machine sans un « oui » pour ce texte précis. Un « oui » vaut pour une seule leçon (§5.11).
+- Rien ne quitte la machine sans un « oui » pour ce texte précis. Un « oui » vaut pour une seule leçon (§5.11). Seule exception (décision de Victoire, 14 décembre 2026) : une recherche ou une lecture web générique, qui ne contient ni nom, ni donnée, ni texte du projet ou de l'utilisateur, part sans « oui » ; tout le reste demande le « oui » pour ce texte précis.
 - Oholiab ne modifie ses propres règles que sur l'accord de l'utilisateur (§5.9).
 - Les règles fixes : aucun travail sans plan validé, une preuve avant d'annoncer « fait », et l'accord explicite pour chaque opération irréversible (§5.5).
 - Les commits sont écrits en français, sans ligne d'attribution. Le dépôt n'est poussé qu'avec l'accord de Victoire.
