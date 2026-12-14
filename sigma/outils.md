@@ -6,7 +6,7 @@ Cette fiche s'ouvre à l'étape 2 (Cadrer), quand tu inventories les outils de l
 
 ## Faire l'inventaire
 
-1. **Liste** ce dont la session dispose : les skills, les connecteurs (accès à un service), les commandes (`git`, `gh` ; `gh auth status` dit s'il est connecté), un index du code (dossier `.codegraph/` pour CodeGraph), une carte du code (dossier `floorplan/`). Ne crée aucun index ni aucune carte sans l'accord de l'utilisateur.
+1. **Liste** ce dont la session dispose : les skills, les connecteurs (accès à un service), les commandes (`git`, `gh` : vérifie seulement qu'elles existent, par `command -v gh` ou `Get-Command gh` ; ne lance pas `gh auth status`, qui contacte GitHub : [apprendre.md](apprendre.md), « Le partage d'une leçon »), un index du code (dossier `.codegraph/` pour CodeGraph), une carte du code (dossier `floorplan/`). Ne crée aucun index ni aucune carte sans l'accord de l'utilisateur.
 2. **Range** chaque outil au besoin qu'il couvre (tableau ci-dessous), sous le rôle qui s'en sert. Un outil qui couvre plusieurs besoins figure à chacun ; un outil qui n'en couvre aucun reste hors du tableau.
 3. **Écris** le résultat dans `docs/conventions/roles-et-outils.md`, d'après [roles-et-outils.md](modeles/roles-et-outils.md) : la date de l'inventaire, un outil ou la méthode à la main par besoin, les outils absents mais utiles. Écris le nom que la session affiche : selon l'installation, un préfixe de plugin précède les noms courts de cette fiche (par exemple `<plugin>:brainstorming` pour `brainstorming`).
 4. **Propose** à l'utilisateur chaque outil absent mais utile, avec son bénéfice.

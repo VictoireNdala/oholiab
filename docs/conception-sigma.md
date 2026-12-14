@@ -188,7 +188,7 @@ Issus de Cohanim, présentés comme des **défauts à confirmer**, non comme des
 
 ### 5.11 Partage d'une leçon
 
-1. À l'étape Apprendre, pour une leçon qui vaut au-delà du projet : « Cette leçon pourrait servir aux autres. Veux-tu la partager ? »
+1. À l'étape Apprendre, pour une leçon qui vaut au-delà du projet : « Cette leçon pourrait servir aux autres. Veux-tu la partager ? » Avant ce « oui », l'agent ne contacte pas GitHub (pas même `gh auth status`) : il regarde seulement si `gh` existe sur la machine.
 2. L'agent la **réécrit en version générale** (aucun nom de projet, de personne, de client, aucune donnée) et la **montre en entier**, en précisant qu'elle deviendra **publique**.
 3. Sur un « oui » pour **ce texte précis** : si `gh` est connecté, l'agent crée une issue sur le dépôt Oholiab ; sinon il la place dans `~/.oholiab/memoire/a-partager/` et la propose à nouveau à l'usage suivant.
 4. Un « oui » ne vaut que pour une leçon.

@@ -91,7 +91,7 @@ git -C "$M" log -1 --format='%an <%ae>'
 Les deux variantes s'arrêtent à la première erreur. Montre-la à l'utilisateur.
 
 - **Le commit échoue faute d'identité git** (« Please tell me who you are ») : les fichiers sont créés, seul le commit manque. Propose à l'utilisateur de configurer son identité, pour la mémoire seule (`git -C "$M" config user.name "…"` et `git -C "$M" config user.email "…"`) ou pour toute la machine (`--global` à la place de `-C "$M"`). Il choisit et donne les valeurs ; ne les invente pas et ne lance rien à sa place. Ces commandes commencent elles aussi par l'en-tête. Relance ensuite le commit.
-- **git n'est pas installé** : crée les mêmes fichiers sans dépôt, propose à l'utilisateur d'installer git, et saute les commits de cette fiche jusqu'à ce qu'il le soit.
+- **git n'est pas installé** : crée les mêmes fichiers sans dépôt, propose à l'utilisateur d'installer git, et saute les commits de cette fiche jusqu'à ce qu'il le soit. Quand git est là et que le dossier existe sans `.git`, lance seulement les commandes git du bloc (de `git init` au dernier `git log`), sans recréer les fichiers.
 
 ## Format d'une leçon
 
@@ -196,11 +196,11 @@ Le partage suit la règle fixe « Ce qui quitte la machine » de [SKILL.md](SKIL
 
 ### 1. La question
 
-Avant de la poser, lance `gh auth status --hostname github.com` (voir le point 3). Si `gh` n'est pas installé ou pas connecté, dis-le d'abord en une phrase : la leçon attendra sur cette machine qu'un envoi soit possible. Pour une leçon validée qui vaut au-delà du projet, pose ensuite cette question :
+Avant de la poser, ne lance aucune commande qui contacte GitHub : `gh auth status` interroge GitHub avec les identifiants de l'utilisateur, ce qui attend son « oui ». Regarde seulement si la commande `gh` existe sur la machine (`command -v gh` en bash, `Get-Command gh` en PowerShell). Si elle est absente, dis-le d'abord en une phrase : la leçon attendra sur cette machine qu'un envoi soit possible. Pour une leçon validée qui vaut au-delà du projet, pose ensuite cette question :
 
 > Cette leçon pourrait servir aux autres. Veux-tu la partager ?
 
-Un « oui » ici autorise **seulement la réécriture** : rien n'est encore envoyé ni écrit dans `a-partager/`. Un « non » clôt le partage de cette leçon : elle reste dans la mémoire personnelle, et la question ne se repose pas pour elle.
+Un « oui » ici autorise **la réécriture et la vérification de la connexion de `gh`** (point 3), qui n'envoie aucun texte de la leçon : rien n'est encore envoyé ni écrit dans `a-partager/`. Un « non » clôt le partage de cette leçon : elle reste dans la mémoire personnelle, et la question ne se repose pas pour elle.
 
 ### 2. La réécriture en version générale
 
@@ -225,7 +225,7 @@ Garde le domaine, la leçon et le mécanisme qui l'a fait naître.
 
 ### 3. Vérifier le compte, puis montrer le texte en entier
 
-L'issue paraîtra sous le compte GitHub de l'utilisateur, qui peut être un compte de travail. Avant de montrer le texte, lance :
+L'issue paraîtra sous le compte GitHub de l'utilisateur, qui peut être un compte de travail. Après son « oui » du point 1, et avant de montrer le texte, lance :
 
 ```bash
 gh auth status --hostname github.com
@@ -264,7 +264,7 @@ Attends un « oui » donné pour **ce texte précis**, après qu'il a été mont
 
 ### 5. L'envoi
 
-1. Écris le texte validé, tel quel, dans `a-partager/AAAA-MM-JJ-<sujet>.md` (sujet en minuscules avec des tirets), avec ton outil d'écriture de fichier et en UTF-8 sans BOM, jamais par une commande du shell. Le titre et le corps partent de ce fichier : aucun texte de la leçon ne passe par une chaîne que le shell interprète, si bien que ce qui part est exactement ce qui a été montré.
+1. Écris le texte validé, tel quel, dans `a-partager/AAAA-MM-JJ-<sujet>.md` (sujet en minuscules avec des tirets), avec ton outil d'écriture de fichier et en UTF-8 sans BOM, jamais par une commande du shell. Le titre et le corps partent de ce fichier : aucun texte de la leçon ne passe par une chaîne que le shell interprète, si bien que ce qui part est exactement ce qui a été montré. **Mets-le aussitôt en file** (geste « Mettre en file », plus bas), avant toute commande `gh` : le retrait de la file marche alors après un envoi réussi, et un envoi interrompu laisse une trace. Si le texte change ensuite, réécris le fichier et recommite-le.
 2. **Si `gh` est connecté sur github.com**, montre la commande exacte, le chemin réel du fichier et le titre lu dans le fichier, puis lance-la. Le titre est lu dans la première ligne du fichier, et passé par une variable que le shell ne relit pas.
 
    bash, zsh, Git Bash :
@@ -291,9 +291,10 @@ Attends un « oui » donné pour **ce texte précis**, après qu'il a été mont
    ```
 
    - Réussite : montre l'adresse de l'issue que `gh` renvoie ; c'est la preuve. Retire le fichier de la file (« La file dans la mémoire », plus bas).
-   - Échec ou délai dépassé : montre l'erreur. Une issue a pu être créée malgré l'erreur : avant tout nouvel essai, cherche-la (« Chercher une issue déjà créée », plus bas). Sinon, mets le fichier en file. Ne cherche aucun autre canal.
+   - Échec parce qu'une étiquette est introuvable (l'erreur nomme `leçon` ou `à trier`) : `gh` résout les étiquettes avant de créer l'issue, donc rien n'a été créé. Relance la même commande sans les `--label` : c'est le même texte, déjà couvert par le « oui ». Dis à l'utilisateur que l'issue part sans étiquette ; les mainteneurs la retrouvent par le préfixe « Leçon : » de son titre. S'il préfère attendre, ou si ce nouvel essai échoue aussi, le fichier reste en file.
+   - Autre échec ou délai dépassé : montre l'erreur. Une issue a pu être créée malgré l'erreur : avant tout nouvel essai, cherche-la (« Chercher une issue déjà créée », plus bas). Sinon, le fichier reste en file. Ne cherche aucun autre canal.
 
-3. **Si `gh` n'est pas installé ou pas connecté**, mets le fichier en file et dis-le une seule fois, dans ce message : la leçon attend sur cette machine et sera reproposée au début d'un travail où `gh` est connecté ; `gh auth login` le connecte s'il est installé (ne le lance pas à sa place), sinon il faut l'installer et avoir un compte GitHub ; à tout moment, l'utilisateur peut aussi demander de retirer la leçon de la file ou de ne plus la proposer (« Sans `gh` », plus bas). Ce rappel ne se répète pas.
+3. **Si `gh` n'est pas installé ou pas connecté**, le fichier est déjà en file : dis-le une seule fois, dans ce message : la leçon attend sur cette machine et sera reproposée au début d'un travail, une fois `gh` installé ; `gh auth login` le connecte s'il est installé (ne le lance pas à sa place), sinon il faut l'installer et avoir un compte GitHub ; à tout moment, l'utilisateur peut aussi demander de retirer la leçon de la file ou de ne plus la proposer (« Sans `gh` », plus bas). Ce rappel ne se répète pas.
 
 N'envoie jamais une leçon par un autre moyen (requête web, courriel, autre dépôt).
 
@@ -321,11 +322,13 @@ Chaque bloc commence par l'en-tête de son shell. Les lignes git sont les mêmes
 
 Au début d'un travail, si `a-partager/` contient directement une leçon (un fichier autre que `.gitkeep` ; le sous-dossier `ne-plus-proposer/` ne compte pas), pour chaque leçon, une à la fois :
 
-1. Lance `gh auth status --hostname github.com`. S'il échoue, ne dis rien et passe au travail : le rappel a été fait à la mise en file. Rien ne sort de la machine.
-2. S'il réussit, montre de nouveau le texte en entier avec l'annonce du point 3, compte compris, et redemande le « oui ». Le « oui » d'avant ne vaut plus.
-3. Sur « oui » : cherche une issue déjà créée, puis, s'il n'y en a pas, l'envoi du point 5 à partir du fichier déjà écrit.
-4. Sur « non », propose deux choix, applique celui de l'utilisateur et commite :
-   - retirer la leçon de la file : le fichier est supprimé, la leçon reste dans `lecons.md` ;
+1. Ne lance pas `gh auth status` : il contacte GitHub, ce qui attend un « oui ». Regarde seulement si la commande `gh` existe (`command -v gh`, `Get-Command gh`). Absente : ne dis rien et passe au travail, le rappel a été fait à la mise en file.
+2. Présente la leçon par son titre et pose la question : « Une leçon attend d'être partagée : <titre>. Veux-tu la partager ? Si oui, je vérifie d'abord que `gh` est connecté, puis je te remontre le texte. » Ce « oui » n'autorise que cette vérification et la nouvelle présentation du texte.
+3. Sur « oui » : lance `gh auth status --hostname github.com`. S'il échoue, dis-le en une phrase (la leçon reste en file ; `gh auth login` connecte `gh`) et passe au travail. S'il réussit, montre de nouveau le texte en entier avec l'annonce du point 3, compte compris, et redemande le « oui » : celui d'avant ne vaut pas pour ce texte.
+4. Sur ce second « oui » : cherche une issue déjà créée, puis, s'il n'y en a pas, l'envoi du point 5 à partir du fichier déjà écrit et déjà en file (saute son premier point).
+5. Sur « non », à l'une ou l'autre question, propose trois choix, applique celui de l'utilisateur et commite s'il y a lieu :
+   - la laisser en file : elle sera reproposée au prochain travail ;
+   - la retirer de la file : le fichier est supprimé, la leçon reste dans `lecons.md` ;
    - la garder sans plus la proposer : le fichier passe dans `a-partager/ne-plus-proposer/`.
 
 ### Sans `gh`
