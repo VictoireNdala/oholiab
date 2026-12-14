@@ -34,8 +34,8 @@ Le nom vient d'Oholiab, l'artisan qui construisit le tabernacle avec Betsaleel (
 
 **Anti-objectifs (échecs même si « ça marche »)**
 
+- Recopier sur un autre projet les choix propres à Cohanim.
 - Envoyer quoi que ce soit hors de la machine sans validation explicite, pour ce texte précis (seule exception : la recherche web générique, voir §6, critère « Partage »).
-- Envoyer quoi que ce soit hors de la machine sans validation explicite, pour ce texte précis.
 - Modifier ses propres règles sans l'accord de l'utilisateur.
 - Noyer un petit projet sous une procédure de grand projet.
 - Un skill si long que l'agent en saute la moitié.
