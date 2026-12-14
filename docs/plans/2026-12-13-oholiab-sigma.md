@@ -16,7 +16,7 @@
 - `sigma/SKILL.md` fait **moins de 200 lignes**. Chaque fiche est ouverte seulement quand son cas se présente (§6).
 - Les modèles d'IA sont désignés par **niveau** (« le plus capable », « intermédiaire », « rapide »). Un nom n'apparaît que dans la colonne « exemple au 13 décembre 2026 » de `outils.md` (§3, §5.7).
 - Aucun outil obligatoire : `gh`, CodeGraph et floorplan servent s'ils sont présents et sont proposés sinon. Chaque fiche décrit d'abord la méthode, puis l'outil qui l'accélère (§3, §5.12).
-- Aucun choix technique d'un projet d'origine n'apparaît comme une règle (PostgreSQL, RLS, Node, Express, église, `eglise_id`). **Le mot « Cohanim » n'apparaît nulle part** dans `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/maintenir.md` : décision de Victoire, 13 décembre 2026. La méthode se présente seule, sans projet d'origine nommé.
+- Aucun choix technique d'un projet d'origine n'apparaît comme une règle (PostgreSQL, RLS, Node, Express, église, `eglise_id`). **Le nom du projet d'origine n'apparaît nulle part** dans `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/` : décision de Victoire, 13 décembre 2026, étendue à tout `docs/` le 14 décembre 2026. La méthode se présente seule, sans projet d'origine nommé.
 - Rien ne quitte la machine sans un « oui » pour ce texte précis. Un « oui » vaut pour une seule leçon (§5.11). Seule exception (décision de Victoire, 14 décembre 2026) : une recherche ou une lecture web générique, qui ne contient ni nom, ni donnée, ni texte du projet ou de l'utilisateur, part sans « oui » ; tout le reste demande le « oui » pour ce texte précis.
 - Oholiab ne modifie ses propres règles que sur l'accord de l'utilisateur (§5.9).
 - Les règles fixes : aucun travail sans plan validé, une preuve avant d'annoncer « fait », et l'accord explicite pour chaque opération irréversible (§5.5).
@@ -54,7 +54,7 @@
   - (a) `sigma/SKILL.md` a moins de 200 lignes ;
   - (b) chaque lien Markdown relatif de `sigma/**/*.md`, `README.md`, `CONTRIBUTING.md` et `docs/maintenir.md` pointe vers un fichier qui existe ;
   - (c) chaque fiche de la liste ci-dessus existe ;
-  - (d) aucun fichier de `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/maintenir.md` ne contient, sans tenir compte de la casse et en mot entier, `cohanim`, `postgres`, `rls`, `eglise`, `église`, `express` ; les mots « Opus », « Sonnet », « Haiku » sont admis seulement dans `sigma/outils.md` ;
+  - (d) aucun fichier de `sigma/`, `README.md`, `CONTRIBUTING.md`, `.github/` ni `docs/maintenir.md` ne contient, sans tenir compte de la casse et en mot entier, le nom du projet d'origine, `postgres`, `rls`, `eglise`, `église`, `express` ; aucun fichier de `docs/`, essais compris, ne contient le nom du projet d'origine ; les mots « Opus », « Sonnet », « Haiku » sont admis seulement dans `sigma/outils.md` ;
   - (e) `SKILL.md` commence par un frontmatter avec `name: oholiab-sigma` et une `description` d'au plus 1024 caractères ;
   - (f) aucune fiche n'est vide au-delà de son titre (ce contrôle est désactivé par `--squelette`).
 
@@ -131,12 +131,12 @@
 
 - [ ] **Étape 1 : écrire les dix modèles.**
   - Chacun commence par une ligne « Rôle : … » qui donne son rôle unique, et contient des emplacements `{…}` à remplir.
-  - `AGENTS.md` reprend la forme de celui de Cohanim :
+  - `AGENTS.md` reprend la forme de celui du projet d'origine :
     - « avant toute modification » ;
     - un tableau zone → document ;
     - les commandes ;
     - la façon de travailler ;
-    - mais sans aucun contenu propre à Cohanim.
+    - mais sans aucun contenu propre au projet d'origine.
   - `audit.md` numérote les constats par lettre de gravité et par numéro, chacun avec sa preuve.
   - `decision.md` suit le format contexte / options / choix / conséquences.
 
@@ -222,7 +222,7 @@
   3. Une recherche en histoire, **sans `gh` et sans skills tiers**.
   4. L'organisation d'un événement.
   5. Une **petite correction** sur un projet existant.
-  6. La reprise de Cohanim, **en lecture seule** : un audit et une proposition de squelette, sans modifier `c:/Users/Admin/Desktop/cohanim`. Dans le compte rendu, cet essai est appelé « reprise d'un logiciel de gestion réel », sans le nommer.
+  6. La reprise du projet d'origine, **en lecture seule** : un audit et une proposition de squelette, sans rien modifier dans son dossier. Dans le compte rendu, cet essai est appelé « reprise d'un logiciel de gestion réel », sans le nommer.
 
   Pour chaque essai, noter :
   - le squelette produit ;

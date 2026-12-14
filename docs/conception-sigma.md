@@ -2,13 +2,13 @@
 
 - Statut : **validé** par Victoire NDALA le 13 décembre 2026
 - Date : 13 décembre 2026
-- Source : session du 13 décembre 2026 ; méthode éprouvée sur Cohanim (6 au 13 décembre 2026)
+- Source : session du 13 décembre 2026 ; méthode éprouvée sur le projet d'origine (6 au 13 décembre 2026)
 
 ## 1. Intention
 
-Oholiab est un skill d'architecture de projet. Il met en place, sur **n'importe quel projet**, la façon de travailler mise au point sur Cohanim : documents rangés selon leur rôle, trois rôles (Architecte, Constructeur, Contrôleur), aucun travail sans plan validé, preuves dans le réel, journal et décisions écrites. Le projet peut être un SaaS, un logiciel système en Rust, une bibliothèque, une recherche, ou un travail hors informatique.
+Oholiab est un skill d'architecture de projet. Il met en place, sur **n'importe quel projet**, la façon de travailler mise au point sur le projet d'origine : documents rangés selon leur rôle, trois rôles (Architecte, Constructeur, Contrôleur), aucun travail sans plan validé, preuves dans le réel, journal et décisions écrites. Le projet peut être un SaaS, un logiciel système en Rust, une bibliothèque, une recherche, ou un travail hors informatique.
 
-Oholiab ne reprend **pas** les choix techniques de Cohanim (PostgreSQL, sécurité par ligne, Node) : ceux-là appartiennent à Cohanim. Il reprend la **méthode** qui a produit ces choix.
+Oholiab ne reprend **pas** les choix techniques du projet d'origine (PostgreSQL, sécurité par ligne, Node) : ceux-là lui appartiennent. Il reprend la **méthode** qui a produit ces choix.
 
 Il **apprend** : devant un domaine nouveau, il pose des questions de fond, fait des recherches, se constitue un profil du domaine, et garde les leçons de chaque usage. Il est publié en open source ; ses utilisateurs peuvent partager volontairement leurs leçons pour l'améliorer.
 
@@ -34,7 +34,7 @@ Le nom vient d'Oholiab, l'artisan qui construisit le tabernacle avec Betsaleel (
 
 **Anti-objectifs (échecs même si « ça marche »)**
 
-- Recopier sur un autre projet les choix propres à Cohanim.
+- Recopier sur un autre projet les choix propres au projet d'origine.
 - Envoyer quoi que ce soit hors de la machine sans validation explicite, pour ce texte précis (seule exception : la recherche web générique, voir §6, critère « Partage »).
 - Modifier ses propres règles sans l'accord de l'utilisateur.
 - Noyer un petit projet sous une procédure de grand projet.
@@ -87,7 +87,7 @@ oholiab/
 │   │   └── domaine-inconnu.md     procédure d'apprentissage
 │   ├── modeles/                   AGENTS.md, rôles, décision, conception, plan, journal, feuille de route, audit
 │   ├── outils.md                  skills et connecteurs par rôle, modèles par niveau, recherche
-│   ├── principes.md               principes transférables, issus de Cohanim (§5.10)
+│   ├── principes.md               principes transférables, issus du projet d'origine (§5.10)
 │   └── connaissances/             connaissance COMMUNE, publique : leçons partagées puis retenues
 │       ├── domaines/              profils de domaine communs
 │       └── lecons.md
@@ -108,11 +108,11 @@ oholiab/
 6. **Contrôler** (Contrôleur) : preuve dans le réel, relecture, confrontation au plan. *Livrable : preuves + journal.*
 7. **Apprendre** : rétrospective, leçons proposées, validées, écrites et commitées (§5.9), partage proposé (§5.11).
 
-**Proportion** : Oholiab évalue la taille dès l'étape 1. Une petite correction saute Concevoir et Planifier, jamais Contrôler ; un petit projet a une conception courte. C'est la règle de Cohanim, généralisée.
+**Proportion** : Oholiab évalue la taille dès l'étape 1. Une petite correction saute Concevoir et Planifier, jamais Contrôler ; un petit projet a une conception courte. C'est la règle du projet d'origine, généralisée.
 
 ### 5.3 Squelette documentaire par rôle
 
-Chaque document a **un rôle et un seul**. La forme vient de Cohanim, le contenu dépend de la nature :
+Chaque document a **un rôle et un seul**. La forme vient du projet d'origine, le contenu dépend de la nature :
 
 | Document | Rôle | Logiciel | Recherche | Hors informatique |
 |---|---|---|---|---|
@@ -144,7 +144,7 @@ Architecte (comprendre, décider, planifier ; ne produit pas le livrable final),
 
 ### 5.6 Outils
 
-- Au démarrage, Oholiab **inventorie** les skills et connecteurs disponibles dans la session et les range par rôle dans `roles-et-outils.md`, sur le modèle du tableau de Cohanim (besoin → skill).
+- Au démarrage, Oholiab **inventorie** les skills et connecteurs disponibles dans la session et les range par rôle dans `roles-et-outils.md`, sur le modèle du tableau du projet d'origine (besoin → skill).
 - `outils.md` donne pour chaque rôle les **catégories** de besoins (explorer, décider, concevoir, construire, tester, relire, publier) et les outils de référence connus, dont : brainstorming, grilling, writing-plans, subagent-driven-development, test-driven-development, verification-before-completion, revues de code ; CodeGraph et floorplan pour un logiciel.
 - **Recherche** : `research` par défaut, `deep-research` pour un panorama. Elle sert à approfondir le sujet **et** à trouver les skills et connecteurs qui manquent ; un outil trouvé est proposé, jamais installé sans accord.
 
@@ -184,7 +184,7 @@ Fonctionnement :
 
 ### 5.10 Principes transférables
 
-Issus de Cohanim, présentés comme des **défauts à confirmer**, non comme des lois : vérifier dans le réel ; une règle critique naît d'une erreur réelle ; rien en dur que l'utilisateur doit pouvoir configurer, mais proposer un modèle ; la source de vérité contrôle (le serveur pour les droits, la base pour les invariants) ; une décision structurante devient un fichier ; un journal daté en fin de session ; le plus petit changement complet.
+Issus du projet d'origine, présentés comme des **défauts à confirmer**, non comme des lois : vérifier dans le réel ; une règle critique naît d'une erreur réelle ; rien en dur que l'utilisateur doit pouvoir configurer, mais proposer un modèle ; la source de vérité contrôle (le serveur pour les droits, la base pour les invariants) ; une décision structurante devient un fichier ; un journal daté en fin de session ; le plus petit changement complet.
 
 ### 5.11 Partage d'une leçon
 
@@ -207,14 +207,14 @@ Le dépôt Oholiab contient un modèle d'issue « leçon », des étiquettes (`l
 
 ## 6. Comment on saura que c'est réussi
 
-- **Essais sur quatre projets fictifs** *(décision de l'Architecte : dans un dossier temporaire, un agent joue l'utilisateur ; l'essai de reprise sur Cohanim se fait en lecture seule, il produit un audit et une proposition de squelette sans rien modifier)* (un SaaS, un outil en Rust, une recherche en histoire, l'organisation d'un événement) et **une reprise** (Cohanim) : chaque essai produit un squelette cohérent avec sa nature, des questions de fond pertinentes, et aucun choix propre à Cohanim n'est recopié.
+- **Essais sur quatre projets fictifs** *(décision de l'Architecte : dans un dossier temporaire, un agent joue l'utilisateur ; l'essai de reprise sur le projet d'origine se fait en lecture seule, il produit un audit et une proposition de squelette sans rien modifier)* (un SaaS, un outil en Rust, une recherche en histoire, l'organisation d'un événement) et **une reprise** (le projet d'origine) : chaque essai produit un squelette cohérent avec sa nature, des questions de fond pertinentes, et aucun choix propre au projet d'origine n'est recopié.
 - **Apprentissage** : après un essai sur un domaine nouveau, un profil et des leçons existent, validés, commités.
 - **Partage** : une leçon validée crée une issue quand `gh` est connecté, et attend sinon ; rien ne part sans validation. Seule exception (décision de Victoire, 14 décembre 2026) : une recherche ou une lecture web générique, qui ne contient ni nom, ni donnée, ni texte du projet ou de l'utilisateur, part sans « oui » ; tout le reste demande le « oui » pour ce texte précis.
 - **Longueur** : `SKILL.md` tient en moins de 200 lignes ; chaque fiche est ouverte seulement quand son cas se présente.
 
 ## 7. Ce qui reste au constructeur
 
-- La rédaction des fiches et des modèles, dans l'esprit des documents de Cohanim.
+- La rédaction des fiches et des modèles, dans l'esprit des documents du projet d'origine.
 - Le format exact des profils de domaine et des leçons.
 - Le texte exact des questions de fond par nature.
 - La licence open source (proposition : MIT, à confirmer par Victoire avant publication).

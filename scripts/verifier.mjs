@@ -30,7 +30,8 @@ const PAGE_DES_MODELES = 'sigma/outils.md';
 
 // Mot entier, sans tenir compte de la casse ; « _ » sépare, donc `eglise_id` est repéré et « expression » ne l'est pas pour « express ».
 const motEntier = (mots) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${mots.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
-const INTERDITS = motEntier(['cohanim', 'postgres', 'postgresql', 'rls', 'eglise', 'église', 'express']);
+const ORIGINE = motEntier(['cohanim']); // le nom du projet d'origine, interdit dans tout le dépôt public, docs/ compris
+const INTERDITS = motEntier(['postgres', 'postgresql', 'rls', 'eglise', 'église', 'express']);
 const NOMS_DE_MODELES = motEntier(['opus', 'sonnet', 'haiku']);
 
 const lister = (dossier) =>
@@ -49,6 +50,7 @@ function verifier(racine, { squelette = false } = {}) {
   const docs = DOCS_RACINE.filter(existe);
   const aScanner = [...sigma, ...sous('.github'), ...docs];
   const aLier = [...sigma.filter((p) => p.endsWith('.md')), ...docs];
+  const aOrigine = [...new Set([...aScanner, ...sous('docs')])];
 
   // (a) longueur et (e) frontmatter de SKILL.md
   if (!existe(SKILL)) probleme(`${SKILL} manquant`);
@@ -84,9 +86,12 @@ function verifier(racine, { squelette = false } = {}) {
     }
   }
 
-  // (d) mots interdits, noms de modèles réservés à outils.md
-  for (const p of aScanner) {
+  // (d) le nom du projet d'origine est interdit partout, docs/ en entier compris ; les autres mots interdits et les noms de modèles, seulement hors des conceptions, plans et essais de docs/
+  for (const p of aOrigine) {
+    const strict = aScanner.includes(p);
     lire(p).normalize('NFC').split(/\r?\n/).forEach((ligne, i) => {
+      for (const [mot] of ligne.matchAll(ORIGINE)) probleme(`${p}:${i + 1} : mot interdit « ${mot} »`);
+      if (!strict) return;
       for (const [mot] of ligne.matchAll(INTERDITS)) probleme(`${p}:${i + 1} : mot interdit « ${mot} »`);
       if (p !== PAGE_DES_MODELES) for (const [mot] of ligne.matchAll(NOMS_DE_MODELES)) probleme(`${p}:${i + 1} : nom de modèle « ${mot} » hors de ${PAGE_DES_MODELES}`);
     });
@@ -106,12 +111,19 @@ function autoTest() {
     ecrire('sigma/natures/recherche.md', '# Recherche\n\nUne expression régulière, une impression, Opus.\n');
     ecrire('sigma/outils.md', '# Outils\n\nOpus, Sonnet, Haiku.\n');
     ecrire('README.md', '# Oholiab\n\n[absent](docs/absent.md) [en ligne](https://exemple.org) [ancre](#haut)\n');
+    ecrire('docs/essais/essai.md', '# Essai\n\nReprise de Cohanim avec Opus et PostgreSQL.\n');
+    ecrire('sigma/SKILL.md', `# Sans frontmatter\n${'ligne\n'.repeat(200)}`);
+    ecrire('docs/plans/plan.md', '# Plan\n\nsans rien d\'interdit, avec Opus.\n');
     const problemes = verifier(racine);
     const de = (fichier) => problemes.filter((l) => l.startsWith(`${fichier}:`) || l.startsWith(`${fichier} :`));
     assert.equal(de('sigma/natures/logiciel.md').length, 7, 'les sept mots interdits du faux fichier doivent être repérés');
     assert.deepEqual(de('sigma/natures/recherche.md').map((l) => l.match(/« (.*) »/)[1]), ['Opus'], '« expression » passe, un nom de modèle hors de outils.md est repéré');
     assert.deepEqual(de('sigma/outils.md'), [], 'outils.md admet les noms de modèles');
     assert.deepEqual(de('README.md'), ['README.md : lien cassé vers docs/absent.md'], 'seul le lien relatif cassé est repéré');
+    assert.deepEqual(de('docs/essais/essai.md'), ['docs/essais/essai.md:3 : mot interdit « Cohanim »'], 'docs/ en entier, essais compris, interdit le nom du projet d\'origine et lui seul');
+    assert.deepEqual(de('docs/plans/plan.md'), [], 'docs/ n\'interdit pas le reste');
+    assert.equal(de('sigma/SKILL.md').filter((l) => /lignes, moins de 200|frontmatter absent/.test(l)).length, 2, 'SKILL.md trop long et sans frontmatter est repéré');
+    assert.ok(problemes.includes('fiche manquante : sigma/principes.md'), 'une fiche manquante est repérée');
     console.log('OK (auto-test)');
   } finally {
     rmSync(racine, { recursive: true, force: true });
