@@ -109,7 +109,7 @@ Méthode : liste ce dont la session dispose (skills, connecteurs, commandes comm
 
 Quand le projet vit dans un dépôt git (local compris), initialise-le s'il n'existe pas encore (`git init -b main`), puis commite le squelette en un commit, une fois `roles-et-outils.md` rempli. Si le commit échoue faute d'identité git, traite-le comme la section « Premier usage » d'[apprendre.md](../apprendre.md) : l'utilisateur choisit et donne les valeurs. Sous Windows, « LF will be replaced by CRLF » est un avertissement sans conséquence.
 
-**Fin de l'étape** : le dossier ou le dépôt existe ; `AGENTS.md` mène à chaque document créé ; aucun emplacement `{…}` du modèle ne reste dans les documents créés ; dans un dépôt, le squelette est commité et `git status` est propre ; l'utilisateur a validé l'hébergement, le squelette et la répartition des outils.
+**Fin de l'étape** : le dossier ou le dépôt existe ; `AGENTS.md` mène à chaque document créé ; aucun emplacement `{…}` ni commentaire « Consigne, à retirer » du modèle ne reste dans les documents créés ; dans un dépôt, le squelette est commité et `git status` est propre ; l'utilisateur a validé l'hébergement, le squelette et la répartition des outils.
 
 ## Étape 3 : Concevoir
 

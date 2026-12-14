@@ -4,7 +4,7 @@ Cette fiche remplace l'étape 1 (Comprendre) d'un projet qui existe déjà, puis
 
 **Livrable de l'étape 1** : l'audit daté et la feuille de route de remédiation, validés par l'utilisateur. Il se construit en quatre temps, dans cet ordre ; un cinquième temps ajoute le squelette (étape 2). Chaque temps finit sur une **fin du temps** à vérifier avant de passer au suivant.
 
-**Le plan d'abord.** Avant le temps 1, annonce les cinq temps en une phrase chacun et fais-les valider : c'est le plan de la remise en ordre. Dans le même message, si la branche courante n'est pas la branche principale ou porte des commits non fusionnés, demande de quelle branche partir (règle de départ).
+**Le plan d'abord.** Avant le temps 1, annonce les cinq temps en une phrase chacun et fais-les valider : c'est le plan de la remise en ordre. Dans le même message, pose la question de la branche de départ si la règle de départ l'exige.
 
 ## Règle de départ : lire d'abord, ne rien écraser, puis une branche
 
@@ -30,7 +30,7 @@ Cherche d'abord leur réponse dans `AGENTS.md`, `docs/contexte/` et le dernier a
 
 ## Temps 1 : l'inventaire
 
-Lis ce qui existe dans le réel, zone par zone. Chaque ligne de l'inventaire cite sa source : la commande lancée ou le fichier lu. Un document qui décrit le projet ne vaut inventaire que si le réel le confirme. Les secrets : relève les noms des variables, jamais leurs valeurs.
+Lis ce qui existe dans le réel, zone par zone. Chaque ligne de l'inventaire cite sa source : la commande lancée ou le fichier lu. Un document qui décrit le projet ne vaut inventaire que si le réel le confirme. Les secrets : relève les noms des variables, jamais leurs valeurs. Ne lis jamais la valeur d'un secret, pas même pour en tester la longueur ou la présence par un script : un constat sur un secret se prouve par son nom et l'endroit où il est lu, ou se range dans « À vérifier ».
 
 | Zone | À relever | Où le lire |
 |---|---|---|
@@ -51,7 +51,7 @@ Présente l'inventaire à l'utilisateur sous forme de liste, sources comprises, 
 
 ## Temps 2 : l'audit
 
-1. **Prépare la branche et l'audit.** Applique la règle de départ : crée la branche, puis `docs/audits/AAAA-MM-JJ-audit.md` (la date du jour) d'après [audit.md](../modeles/audit.md). Un audit déjà présent reste intact : le nouveau en est un état daté, et le modèle dit comment reprendre ses constats. Note les trois réponses et l'inventaire dans la section « Inventaire ».
+1. **Prépare la branche et l'audit.** Applique la règle de départ : crée la branche, puis `docs/audits/AAAA-MM-JJ-audit.md` (la date du jour) d'après [audit.md](../modeles/audit.md). Un audit déjà présent reste intact : le nouveau en est un état daté, et le modèle dit comment reprendre ses constats. Note les trois réponses dans la section « Périmètre » et l'inventaire dans la section « Inventaire ».
 2. **Examine chaque zone** de l'inventaire. Une zone sans constat reçoit « examinée, rien à signaler » et ce qui a été regardé.
 3. **Écris chaque constat** avec : son numéro, formé de la lettre de gravité et d'un numéro selon le modèle ; son titre ; sa **preuve** ; son exposition ; son effet ; la correction suggérée. La preuve est ce qu'une autre personne peut relancer ou rouvrir : commande et sortie, fichier et ligne, requête et résultat, capture. Un fichier et sa ligne prouvent un constat qui porte sur ce document lui-même (une décision écrite, un texte qui contredit un autre, un état que le document consigne comme décision) ; dis alors que la preuve est documentaire et ce qui la relancerait. Ailleurs, sans preuve relançable, c'est un soupçon.
 4. **Classe par gravité** selon le modèle. La plus haute est ce que l'utilisateur a nommé désastre ; les autres descendent selon l'effet.
@@ -98,8 +98,8 @@ C'est l'étape 2 (Cadrer) d'un projet existant. Garde son hébergement. S'il n'a
 4. **Déplace ensuite, un document à la fois** (avec git). Un déplacement range un document existant à sa place du squelette. Chacun a son propre commit : `git mv` pour garder l'historique, liens vers l'ancien emplacement corrigés dans le même commit, message qui nomme l'origine et la destination, vérification relancée avec une sortie égale à la référence. Déplace seulement ce que la liste validée prévoit. Un déplacement raté se défait par `git revert` de son seul commit.
 5. **Limite le squelette aux documents.** Une suppression, un écrasement ou un renommage de code ou de données est une opération irréversible : elle passe par la feuille de route et attend un accord pour cette opération précise.
 
-**Fin de l'étape 2** : chaque ajout, complément et déplacement figurait dans la liste validée avant d'agir ; aucun document existant n'a été récrit, hors les lignes fausses corrigées selon la règle de départ ; avec des déplacements, la vérification redonne la référence et chaque déplacement est un commit seul (`git log` le montre) ; `AGENTS.md` mène à chaque document, ajouté ou déjà en place ; les liens relatifs des documents ajoutés ou touchés mènent à des fichiers existants (vérifiés un à un) ; l'utilisateur a validé le résultat.
+**Fin de l'étape 2** : chaque ajout, complément et déplacement figurait dans la liste validée avant d'agir ; aucun document existant n'a été récrit, hors les lignes fausses corrigées selon la règle de départ ; avec des déplacements, la vérification redonne la référence et chaque déplacement est un commit seul (`git log` le montre) ; `AGENTS.md` mène à chaque document, ajouté ou déjà en place ; les liens relatifs des documents ajoutés ou touchés mènent à des fichiers existants (vérifiés un à un) ; aucun commentaire « Consigne, à retirer » des modèles ne reste dans les documents ajoutés ; l'utilisateur a validé le résultat, et la pull request (ou la fusion locale) de `remise-en-ordre` lui est proposée.
 
 ## Étapes 3 à 7
 
-Elles se déroulent ensuite phase par phase de la feuille de route : chaque phase est un travail ordinaire, avec son plan validé, sa construction et son contrôle, comme le décrit [SKILL.md](../SKILL.md). Ouvre [apprendre.md](../apprendre.md) à l'étape 7.
+Elles partent de la branche principale, une fois `remise-en-ordre` fusionnée, et se déroulent phase par phase de la feuille de route : chaque phase est un travail ordinaire, avec son plan validé, sa construction et son contrôle, comme le décrit [SKILL.md](../SKILL.md). Ouvre [apprendre.md](../apprendre.md) à l'étape 7.
