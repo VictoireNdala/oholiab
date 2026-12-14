@@ -4,7 +4,7 @@ Un projet qui répond à une question par une enquête ou une expérience : une 
 
 ## Questions de la nature
 
-Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Le parcours a déjà posé le critère de réussite et les contraintes générales : saute la question dont la réponse figure déjà au contexte.
+Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Le critère de réussite et les contraintes générales viennent du parcours quand il les a posés ; sinon, déduis-les ou pose-les. Saute la question dont la réponse figure déjà dans la conversation ou un document ; dans une reprise, le temps 5 de [projet-existant.md](../parcours/projet-existant.md) dit comment les traiter.
 
 | # | Question | Ce que la réponse change |
 |---|---|---|
@@ -30,7 +30,7 @@ Hébergement à recommander : un dépôt git, personnel ou local, qui date chaqu
 | `docs/historique/journal.md` | Le carnet de laboratoire (carnet de recherche hors expérience) : ce qui a été fait et observé, échecs compris, daté. |
 | `docs/audits/` | Des revues : relecture critique des sources et de la méthode, par un agent neuf ou une personne extérieure. |
 | `docs/guides/` | Comment reproduire, de bout en bout, à partir des données brutes ; écrit à la dernière tâche de collecte, puis suivi pour le second passage. |
-| `docs/sources/` | Le document central : chaque source, ce qu'elle établit, son niveau (primaire ou secondaire), sa date de consultation. |
+| `docs/sources/` | Le document central : chaque source, ce qu'elle établit, son niveau (primaire ou secondaire), sa date de consultation, sa lecture (« lue en entier » ou « extrait »). |
 
 Les autres documents (`AGENTS.md`, `CLAUDE.md`, `docs/contexte/`, `roles-et-outils.md`, `docs/decisions/`, `docs/feuille-de-route.md`) s'appliquent tels quels.
 

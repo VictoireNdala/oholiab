@@ -23,7 +23,7 @@ Mise à jour le {date}. {Le principe en une phrase : par exemple, une phase se c
 
 ## Nouveau travail [gravité A]
 
-Aucun ajout nouveau (un travail absent de cette feuille de route : fonction, chantier, collecte, engagement…) n'entre avant la clôture de la phase {numéro de la dernière phase bloquante}. {qui décide} peut lever ce blocage, explicitement et pour un travail précis ; il est alors consigné dans le journal.
+{Aucun ajout nouveau (un travail absent de cette feuille de route : fonction, chantier, collecte, engagement…) | Si tous les constats A sont latents, seulement ce qui les réaliserait : {mise en ligne, ouverture à des utilisateurs réels, ajout sur le code visé…}} n'entre avant la clôture de la phase {numéro de la dernière phase bloquante}. {qui décide} peut lever ce blocage, explicitement et pour un travail précis ; il est alors consigné dans le journal.
 
 ## Constats acceptés [remédiation]
 

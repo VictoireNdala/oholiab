@@ -9,11 +9,11 @@ Quand le projet n'a pas de code ou que l'utilisateur n'est pas technique, ces r�
 - **L'emplacement** est celui qui convient aux personnes du projet : un espace de documents partagé, un dossier sur leur machine. Git ne s'impose pas ; il ne vient que si l'utilisateur le connaît ou le demande. Recommande l'espace partagé dès que plusieurs personnes écrivent, le dossier local sinon.
 - **Le format** : un document que des personnes non techniques lisent ou modifient se tient dans leur outil (traitement de texte, tableur) ; ce document-là fait foi, sans copie en double, et `AGENTS.md` cite son emplacement. Les modèles en donnent alors les rubriques ou les colonnes.
 - **Les mots visibles sont simples.** Les rôles s'annoncent ainsi : celui qui prépare (Architecte), celui qui fait (Constructeur), celui qui vérifie (Contrôleur) ; la correspondance s'écrit une fois, dans `AGENTS.md`. Un `README.md` de trois lignes dit aux personnes quoi ouvrir en premier, `AGENTS.md` restant pour les agents.
-- **Le registre des engagements et le budget** naissent au cadrage, d'après [registre-engagements.md](../modeles/registre-engagements.md) et [budget.md](../modeles/budget.md), dès qu'une dépense ou un engagement envers un tiers est en jeu. Un engagement pris avant l'arrivée d'Oholiab (acompte, contrat) y entre comme « déjà pris », avec l'accord tel qu'il a été donné.
+- **Le registre des engagements et le budget** naissent au cadrage, d'après [registre-engagements.md](../modeles/registre-engagements.md) et [budget.md](../modeles/budget.md), dès que le projet dépense ou s'engage envers un tiers, engagements déjà pris compris (la consigne du modèle dit comment les inscrire).
 
 ## Questions de la nature
 
-Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Elles précisent ce que le parcours a déjà posé sur le décideur, le budget et l'irréversible : saute la question dont la réponse figure déjà dans la conversation ou au contexte.
+Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Elles précisent le décideur, le budget et l'irréversible quand le parcours les a posés ; sinon, déduis-les ou pose-les. Saute la question dont la réponse figure déjà dans la conversation ou un document ; dans une reprise, le temps 5 de [projet-existant.md](../parcours/projet-existant.md) dit comment les traiter.
 
 | # | Question | Ce que la réponse change |
 |---|---|---|
@@ -38,7 +38,7 @@ Les documents du tableau « Squelette » de [nouveau-projet.md](../parcours/nouv
 | `docs/plans/` | Des plans d'action : chaque action a son responsable, sa date et sa preuve de réalisation. |
 | `docs/audits/` | Des bilans : état des lieux daté d'une organisation, d'un budget ou d'un événement terminé, constats numérotés avec leur preuve. |
 | `docs/guides/` | Selon le besoin : créé seulement quand un geste se répète (liste de contrôle du jour J, consignes aux bénévoles, gabarit de facture). |
-| `docs/sources/` | Devis, règlements, tarifs, textes de référence, avec leur date ; une pièce qui contient des coordonnées privées se range masquée. |
+| `docs/sources/` | Devis, règlements, tarifs, textes de référence, avec leur date et leur lecture (« lue en entier » ou « extrait ») ; une pièce qui contient des coordonnées privées se range masquée. |
 
 Les autres documents (`AGENTS.md`, `CLAUDE.md`, `docs/contexte/`, `roles-et-outils.md`, `docs/decisions/`, `docs/feuille-de-route.md`, `docs/historique/journal.md`) s'appliquent tels quels.
 

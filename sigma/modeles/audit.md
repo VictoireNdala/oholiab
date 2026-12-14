@@ -29,7 +29,7 @@ Chaque ligne cite sa source. Une zone absente porte « absent » et la commande 
 
 ## Constats
 
-Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour chaque lettre : A1, A2, B1, C1. Hors de cet audit, un document le cite avec la date de l'audit (« A1 du {date} »), pour ne pas le confondre avec la numérotation d'un autre audit. Quand un audit précédent existe, chaque constat repris mentionne son ancien numéro, et chaque ancien constat non repris est noté ouvert, fermé (avec sa preuve) ou non revérifié.
+Un constat porte une lettre de gravité et un numéro, compté depuis 1 pour chaque lettre : A1, A2, B1, C1. Hors de cet audit, un document le cite avec la date de l'audit (« A1 du {date} »), pour ne pas le confondre avec la numérotation d'un autre audit. Quand un audit précédent existe, chaque constat repris mentionne son ancien numéro, et chaque ancien constat non repris est noté ouvert, fermé (avec sa preuve) ou non revérifié ; les non revérifiés peuvent se noter en un seul groupe.
 
 | Lettre | Gravité | Veut dire | Bloquante |
 |---|---|---|---|

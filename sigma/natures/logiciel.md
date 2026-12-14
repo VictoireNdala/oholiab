@@ -19,7 +19,7 @@ Repère d'abord la forme dans le tableau ci-dessous. Elle est le plus souvent co
 
 ## Questions de la nature
 
-Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Le parcours a posé le décideur, les contraintes générales et l'irréversible quand sa taille le demandait ; sinon, déduis-les ou pose-les. Saute la question dont la réponse figure déjà dans la conversation ou au contexte.
+Range chaque réponse dans la rubrique de `docs/contexte/projet.md` qui lui correspond, sinon sous « contraintes ». Le décideur, les contraintes générales et l'irréversible viennent du parcours quand il les a posés ; sinon, déduis-les ou pose-les. Saute la question dont la réponse figure déjà dans la conversation ou un document ; dans une reprise, le temps 5 de [projet-existant.md](../parcours/projet-existant.md) dit comment les traiter.
 
 | # | Question | Ce que la réponse change |
 |---|---|---|
@@ -44,7 +44,7 @@ Hébergement à recommander : le dépôt git personnel, ou d'organisation quand 
 | `docs/audits/` | Audits de code, de sécurité, de dépendances ; constats numérotés, chacun avec sa preuve. |
 | `docs/guides/` | Contribuer, lancer en local, publier. |
 | `docs/architecture/`, `docs/modules/` | L'état du système : composants, données, interfaces, droits ou garde-fous, plateformes ; un fichier par zone, cité dans le tableau « zone → document » d'`AGENTS.md`. |
-| `docs/sources/` | Les sources des choix techniques : documentation officielle, comparaisons, essais. |
+| `docs/sources/` | Les sources des choix techniques : documentation officielle, comparaisons, essais ; chacune avec sa lecture (« lue en entier » ou « extrait »). |
 | `.gitignore` | Toujours, dès le cadrage : fichiers d'environnement, secrets, fichiers produits par la compilation. |
 
 Les autres documents (`AGENTS.md`, `CLAUDE.md`, `docs/contexte/`, `roles-et-outils.md`, `docs/decisions/`, `docs/conception/`, `docs/plans/`, `docs/feuille-de-route.md`, `docs/historique/journal.md`) s'appliquent tels quels.
