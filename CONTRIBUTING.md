@@ -12,14 +12,16 @@ Il y a deux chemins. Le premier est le chemin normal.
 
 ### Par l'agent
 
-À l'étape Apprendre, quand une leçon vaut au-delà de ton projet, l'agent te demande : « Cette leçon pourrait servir aux autres. Veux-tu la partager ? » Ensuite :
+À l'étape Apprendre, quand une leçon vaut au-delà de ton projet, l'agent te demande : « Cette leçon pourrait servir aux autres. Veux-tu la partager ? » Avant ton « oui », il ne contacte pas GitHub. Ce premier « oui » l'autorise seulement à réécrire la leçon et à vérifier que `gh` est connecté ; rien n'est envoyé. Ensuite :
 
 1. Il la **réécrit en version générale** et relit tout le texte avec la liste ci-dessus.
-2. Il te **montre le texte exact** qui partira, avec le compte GitHub sous lequel il paraîtra, et te rappelle qu'il sera public.
+2. Il vérifie que `gh` est connecté, puis te **montre le texte exact** qui partira, avec le compte GitHub sous lequel il paraîtra, et te rappelle qu'il sera public.
 3. Il attend ton **« oui » pour ce texte précis**. Un texte modifié, même d'un mot, se montre de nouveau. Un « oui » vaut pour une seule leçon.
 4. Si `gh` (l'outil en ligne de commande de GitHub) est connecté, il crée l'issue et te donne son adresse. Sinon, la leçon attend sur ta machine, et l'agent te la propose de nouveau à l'usage suivant ; `gh auth login` connecte `gh`.
 
-Rien ne quitte ta machine sans ce « oui ». Tu peux le refuser : la leçon reste alors dans ta mémoire personnelle, et personne d'autre ne la voit.
+Oholiab n'envoie ni ne publie rien sans ce « oui » pour ce texte précis. Tu peux le refuser : la leçon reste alors dans ta mémoire personnelle, et personne d'autre ne la voit. La connexion de ton agent à son fournisseur d'IA échappe à Oholiab : comme pour tout agent, ce qu'il lit de ton projet va au fournisseur du modèle qu'il utilise.
+
+Tant qu'une leçon attend sur ta machine, tu peux la retirer quand tu veux. Une fois envoyée, elle est publique : tu ne peux pas supprimer l'issue toi-même, seulement demander aux mainteneurs de la fermer ou de la masquer.
 
 ### À la main, par le formulaire
 
@@ -30,7 +32,7 @@ Sans agent, ouvre une issue avec le formulaire « Leçon » : [nouvelle issue](h
 - **Contexte (sans données)** : ce qui l'a fait naître, en version générale ;
 - **Texte d'origine** : ta version générale dans ta langue si tu n'écris pas en français, sinon « sans objet ».
 
-Le titre commence par « Leçon : », suivi de la leçon en quelques mots. Relis ton texte avant de l'envoyer : une fois publié, il a pu être lu ou copié.
+Le titre commence par « Leçon : », suivi de la leçon en quelques mots. Relis ton texte avant de l'envoyer : une fois publié, il a pu être lu ou copié, et tu ne peux pas supprimer l'issue toi-même (voir plus haut).
 
 ## Ce qui arrive ensuite
 
@@ -42,12 +44,10 @@ Les mainteneurs cherchent aussi dans ta leçon les données personnelles qui y s
 
 Par une pull request depuis ta copie du dépôt, sur une branche courte. Avant de l'ouvrir, lance `node scripts/verifier.mjs` : il doit afficher `OK` (il n'a aucune dépendance, seulement Node). Les règles du dépôt :
 
-- tout est rédigé en français ;
-- aucun nom de projet, de personne ou de client, aucune donnée ;
-- les modèles d'IA se désignent par niveau (« le plus capable », « intermédiaire », « rapide ») ; un nom ne figure que dans `sigma/outils.md` ;
-- aucun outil n'est obligatoire : chaque fiche décrit d'abord la méthode, puis l'outil qui l'accélère ;
-- `sigma/SKILL.md` reste sous 200 lignes ;
+- tout est rédigé en français, sans nom de projet, de personne ou de client, sans donnée ;
 - un profil de domaine suit le format de [sigma/apprendre.md](sigma/apprendre.md), section « Format d'un profil de domaine ».
+
+Les autres règles sont celles de la section « Règles fixes » de [sigma/SKILL.md](sigma/SKILL.md) ; le vérificateur en contrôle une partie (longueur de `SKILL.md`, noms de modèles, liens).
 
 Décris dans la pull request ce qui change et pourquoi, et cite l'issue ou le fait qui l'a motivé.
 

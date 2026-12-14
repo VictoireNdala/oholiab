@@ -20,7 +20,7 @@ Oholiab walks the agent through seven steps. Each step ends with something the u
 6. **Check**: proof in the real world, review, comparison against the plan.
 7. **Learn**: a retrospective, then lessons proposed to the user, validated and kept.
 
-Oholiab sizes the work first. A small fix skips Design and gets a one- or two-line plan you approve, but it never skips Check.
+Oholiab sizes the work first. A small fix skips Frame and Design and gets a one- or two-line plan you approve, but it never skips Check.
 
 ### Three roles
 
@@ -80,7 +80,7 @@ Oholiab works on its own. These skills make it faster when installed, and the ag
 - **research** (primary-source investigations saved as files in your project);
 - **deep-research** (broad comparisons across many sources).
 
-Install them from the Claude Code plugin marketplace (`/plugin`).
+Install them from the plugin marketplaces that provide them (`/plugin`).
 
 ## Memory and privacy
 
@@ -89,7 +89,9 @@ Oholiab keeps two separate memories:
 - **Your personal memory** stays on your machine in `~/.oholiab/memoire/` (`%USERPROFILE%\.oholiab\memoire\` on Windows), with its own local git history. It is never pushed anywhere.
 - **Common knowledge** lives in this repository under `sigma/connaissances/`. It grows only through lessons that users choose to share and that the maintainers accept.
 
-**Nothing from your project leaves your machine without your explicit "yes" for that exact text.** Only generic web searches, containing no name, data or text from your project, go out without asking. When a lesson could help others, the agent rewrites it in general terms, removing project, client and personal names and any data. It shows you the full text and asks. If you agree and the GitHub CLI (`gh`) is signed in, it opens an issue on this repository. Otherwise, the lesson waits locally and is offered again once `gh` is signed in. You can withdraw it at any time, with or without `gh`.
+**Oholiab publishes nothing without your explicit "yes" for that exact text.** Only generic web searches, containing no name, data or text from your project, go out without asking. Oholiab does not even check whether the GitHub CLI (`gh`) is signed in until you have said yes to sharing a lesson. Your agent's own connection to its AI provider is outside Oholiab's control: as with any agent, what it reads of your project goes to the provider of the model it runs on.
+
+When a lesson could help others, the agent rewrites it in general terms, removing project, client and personal names and any data. It shows you the full text and asks. If you agree and `gh` is signed in, it opens an issue on this repository. Otherwise, the lesson waits locally and is offered again later. You can withdraw a lesson that is still waiting on your machine at any time. Once sent, it is public: you cannot delete the issue yourself, only ask the maintainers to close or hide it.
 
 ## Contributing
 
