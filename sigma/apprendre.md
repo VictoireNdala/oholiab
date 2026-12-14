@@ -51,7 +51,7 @@ L'en-tête vérifie que `$M` est défini et qu'il est la racine du dépôt de la
 
 ### Premier usage
 
-Si la mémoire n'existe pas, crée-la sans demander d'accord préalable : elle reste locale, privée, hors du projet, et se supprime d'un geste. Annonce-la dans ton premier message, en une ligne : son chemin réel complet, ce qu'elle contient, et l'identité git qui a signé son premier commit (`git -C "$M" log -1 --format='%an <%ae>'`).
+Si la mémoire n'existe pas, crée-la sans demander d'accord préalable : elle reste locale, privée, hors du projet, et se supprime d'un geste. Annonce-la dans ton premier message, en une ligne : son chemin réel complet, ce qu'elle contient, et l'identité git qui a signé son premier commit, que la dernière commande du bloc affiche.
 
 1. Crée `domaines/` et `a-partager/`, chacun avec un fichier vide `.gitkeep` (git ne garde pas un dossier vide).
 2. Crée `lecons.md`, réduit à son titre `# Leçons`, en UTF-8 sans BOM.
@@ -67,7 +67,8 @@ printf '# Leçons\n\n' > "$M/lecons.md" &&
 git -C "$M" init &&
 P=$(git -C "$M" rev-parse --show-prefix) && [ -z "$P" ] &&
 git -C "$M" add -- lecons.md domaines/.gitkeep a-partager/.gitkeep &&
-git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"
+git -C "$M" commit -m 'Créer la mémoire personnelle' &&
+git -C "$M" log -1 --format='%an <%ae>'
 ```
 
 PowerShell :
@@ -83,7 +84,8 @@ git -C "$M" init; if ($LASTEXITCODE) { throw "git init a échoué" }
 $P = git -C "$M" rev-parse --show-prefix
 if ($LASTEXITCODE -or $P) { throw "$M n'est pas la racine du dépôt de la mémoire : arrêt" }
 git -C "$M" add -- lecons.md domaines/.gitkeep a-partager/.gitkeep; if ($LASTEXITCODE) { throw "git add a échoué" }
-git -C "$M" commit -m "Créer la mémoire personnelle d'Oholiab"; if ($LASTEXITCODE) { throw "git commit a échoué" }
+git -C "$M" commit -m 'Créer la mémoire personnelle'; if ($LASTEXITCODE) { throw "git commit a échoué" }
+git -C "$M" log -1 --format='%an <%ae>'
 ```
 
 Les deux variantes s'arrêtent à la première erreur. Montre-la à l'utilisateur.
@@ -125,7 +127,7 @@ Un fichier par domaine, `domaines/<domaine>.md`, nommé en minuscules avec des t
 - <ce qui tourne mal, ou ce qu'un débutant fait de travers> — <comment l'éviter>.
 
 ## Sources fiables
-- <titre ou adresse> · <primaire ou secondaire> · <ce qu'elle établit> · <lue en entier, extrait seul, ou à consulter> le AAAA-MM-JJ.
+- <titre ou adresse> · <primaire ou secondaire> · <ce qu'elle établit> · <lue en entier, extrait, ou à consulter> le AAAA-MM-JJ.
 
 ## Outils utiles
 - <skill, connecteur ou logiciel> · <son bénéfice> · <son origine, ou « origine inconnue »>.
@@ -146,7 +148,7 @@ Un profil qui existe déjà dans la mémoire personnelle se lit en entier au dé
 ## L'étape Apprendre
 
 1. **Rétrospective.** Relis le journal, les preuves et les écarts au plan. Cherche ce qui a coûté (une erreur réelle, un aller-retour, une surprise), ce qui a bien marché et mérite d'être refait, et ce que le domaine t'a appris.
-2. **Propose** les leçons, chacune au format d'une ligne, avec son contexte. Une leçon naît d'un fait du travail, pas d'une idée générale. Ce qui ne vaut que pour ce projet va dans ses propres documents (règle critique, décision, journal), pas dans la mémoire. Pour une petite correction, ou une session qui s'arrête avant l'étape 7, l'étape se réduit à une question, sans rétrospective : « Une leçon à garder ? » Sur « non », rien ne s'écrit ni ne se commite, et le travail se clôt. Sur « oui », la leçon suit les points 3 à 6 ; le partage (point 7) ne se propose que si elle vaut au-delà du projet.
+2. **Propose** les leçons, chacune au format d'une ligne, avec son contexte. Une leçon naît d'un fait du travail, pas d'une idée générale. Ce qui ne vaut que pour ce projet va dans ses propres documents (règle critique, décision, journal), pas dans la mémoire. Pour une petite correction, ou une session qui s'arrête avant l'étape 7, l'étape se réduit à une question, sans rétrospective : « Une leçon à garder ? » Sur « non », rien ne s'écrit ni ne se commite, et une ligne de clôture au plus termine le travail. Sur « oui », demande laquelle, formule-la au format d'une ligne (point 2), puis elle suit les points 3 à 6 ; le partage (point 7) ne se propose que si elle vaut au-delà du projet.
 3. **Fais valider** : l'utilisateur garde, corrige ou refuse chaque leçon. Une leçon refusée ne s'écrit nulle part.
 4. **Écris** les leçons validées à la fin de `lecons.md`, et les ajouts validés du profil dans `domaines/<domaine>.md`, avec ton outil d'écriture de fichier plutôt que par une commande du shell.
 5. **Commite** dans la mémoire personnelle. Le message, dans la langue de l'utilisateur, se met entre guillemets simples, sans apostrophe : bash et PowerShell le prennent alors tel quel.
@@ -194,7 +196,7 @@ Le partage suit la règle fixe « Ce qui quitte la machine » de [SKILL.md](SKIL
 
 ### 1. La question
 
-Avant de la poser, lance `gh auth status --hostname github.com` (voir le point 3). Si `gh` n'est pas installé ou pas connecté, dis-le d'abord en une phrase : la leçon attendra sur cette machine qu'un envoi soit possible. L'envoi passe par `gh`, qui demande un compte GitHub ; s'il n'est pas installé, dis seulement qu'il faudrait l'installer et avoir un compte. Pour une leçon validée qui vaut au-delà du projet, pose ensuite cette question :
+Avant de la poser, lance `gh auth status --hostname github.com` (voir le point 3). Si `gh` n'est pas installé ou pas connecté, dis-le d'abord en une phrase : la leçon attendra sur cette machine qu'un envoi soit possible. Pour une leçon validée qui vaut au-delà du projet, pose ensuite cette question :
 
 > Cette leçon pourrait servir aux autres. Veux-tu la partager ?
 
@@ -234,7 +236,7 @@ Si la commande réussit, lis dans sa sortie le compte actif (« Logged in to git
 Montre ensuite dans ta réponse le texte complet qui partira, titre compris, et annonce-le ainsi :
 
 - `gh` connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique, et elle sera publiée sous ton compte GitHub <compte> : n'importe qui pourra la lire. »
-- `gh` absent ou non connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique : n'importe qui pourra la lire. Elle attendra sur cette machine qu'un envoi soit possible ; je te la remontrerai alors, avec le compte qui la publiera, avant de l'envoyer. »
+- `gh` absent ou non connecté : « Voici la leçon exacte qui sera envoyée. Elle deviendra publique : n'importe qui pourra la lire. Avant de l'envoyer, je te la remontrerai avec le compte qui la publiera. »
 
 Le texte suit les rubriques du formulaire d'issue du dépôt :
 
