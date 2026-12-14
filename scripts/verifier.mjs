@@ -30,7 +30,8 @@ const PAGE_DES_MODELES = 'sigma/outils.md';
 
 // Mot entier, sans tenir compte de la casse ; « _ » sépare, donc `eglise_id` est repéré et « expression » ne l'est pas pour « express ».
 const motEntier = (mots) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${mots.join('|')})(?![\\p{L}\\p{N}])`, 'giu');
-const ORIGINE = motEntier(['cohanim']); // le nom du projet d'origine, interdit dans tout le dépôt public, docs/ compris
+const NOM_ORIGINE = 'Coh' + 'anim'; // composé, pour que le dépôt public ne l'écrive nulle part en clair, ce fichier compris
+const ORIGINE = motEntier([NOM_ORIGINE.toLowerCase()]); // le nom du projet d'origine, interdit dans tout le dépôt public, docs/ compris
 const INTERDITS = motEntier(['postgres', 'postgresql', 'rls', 'eglise', 'église', 'express']);
 const NOMS_DE_MODELES = motEntier(['opus', 'sonnet', 'haiku']);
 
@@ -107,11 +108,11 @@ function autoTest() {
       mkdirSync(dirname(join(racine, p)), { recursive: true });
       writeFileSync(join(racine, p), texte);
     };
-    ecrire('sigma/natures/logiciel.md', '# Logiciel\n\nLe projet COHANIM, une base Postgres, un PostgreSQL, une API express, des RLS, une Église, eglise_id.\n');
+    ecrire('sigma/natures/logiciel.md', `# Logiciel\n\nLe projet ${NOM_ORIGINE.toUpperCase()}, une base Postgres, un PostgreSQL, une API express, des RLS, une Église, eglise_id.\n`);
     ecrire('sigma/natures/recherche.md', '# Recherche\n\nUne expression régulière, une impression, Opus.\n');
     ecrire('sigma/outils.md', '# Outils\n\nOpus, Sonnet, Haiku.\n');
     ecrire('README.md', '# Oholiab\n\n[absent](docs/absent.md) [en ligne](https://exemple.org) [ancre](#haut)\n');
-    ecrire('docs/essais/essai.md', '# Essai\n\nReprise de Cohanim avec Opus et PostgreSQL.\n');
+    ecrire('docs/essais/essai.md', `# Essai\n\nReprise de ${NOM_ORIGINE} avec Opus et PostgreSQL.\n`);
     ecrire('sigma/SKILL.md', `# Sans frontmatter\n${'ligne\n'.repeat(200)}`);
     ecrire('docs/plans/plan.md', '# Plan\n\nsans rien d\'interdit, avec Opus.\n');
     const problemes = verifier(racine);
@@ -120,7 +121,7 @@ function autoTest() {
     assert.deepEqual(de('sigma/natures/recherche.md').map((l) => l.match(/« (.*) »/)[1]), ['Opus'], '« expression » passe, un nom de modèle hors de outils.md est repéré');
     assert.deepEqual(de('sigma/outils.md'), [], 'outils.md admet les noms de modèles');
     assert.deepEqual(de('README.md'), ['README.md : lien cassé vers docs/absent.md'], 'seul le lien relatif cassé est repéré');
-    assert.deepEqual(de('docs/essais/essai.md'), ['docs/essais/essai.md:3 : mot interdit « Cohanim »'], 'docs/ en entier, essais compris, interdit le nom du projet d\'origine et lui seul');
+    assert.deepEqual(de('docs/essais/essai.md'), [`docs/essais/essai.md:3 : mot interdit « ${NOM_ORIGINE} »`], 'docs/ en entier, essais compris, interdit le nom du projet d\'origine et lui seul');
     assert.deepEqual(de('docs/plans/plan.md'), [], 'docs/ n\'interdit pas le reste');
     assert.equal(de('sigma/SKILL.md').filter((l) => /lignes, moins de 200|frontmatter absent/.test(l)).length, 2, 'SKILL.md trop long et sans frontmatter est repéré');
     assert.ok(problemes.includes('fiche manquante : sigma/principes.md'), 'une fiche manquante est repérée');
